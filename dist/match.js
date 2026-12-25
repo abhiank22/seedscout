@@ -30,7 +30,7 @@ function assess(p,profile,now=new Date()) {
   return {fit:'Likely fit',why:p.why,rank:0};
 }
 function calendar(p,now=new Date()){
-  if(!p.deadline) throw Error('No confirmed date');
+  if(!p.deadline||p.inferredYear) throw Error('No confirmed date');
   const date=p.deadline.replaceAll('-','');
   const stamp=now.toISOString().replace(/[-:]/g,'').split('.')[0]+'Z';
   const line=s=>s.replace(/([,;\\])/g,'\\$1').replace(/\n/g,'\\n');

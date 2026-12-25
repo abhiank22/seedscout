@@ -1,10 +1,10 @@
 'use strict';
-function createIndex(records, assessFit, profile, asOf){
+function createIndex(records, assessFit, profile, asOf, expanded=false){
   const stop=new Set('an and are as at be by can do does for from get how in is it me my of on or our the to up we what when where which who with you'.split(' '));
   const tokens=s=>(s.toLowerCase().match(/[a-z0-9]{2,}/g)||[]).filter(t=>!stop.has(t));
   const docs=records.map(p=>{
     const {fit,rank}=assessFit(p,profile,asOf);
-    const text=[p.name,p.org,p.type,p.why,p.about,p.award,fit].join(' ').toLowerCase();
+    const text=[p.name,p.org,p.type,p.why,p.about,p.award,fit,...(expanded?[p.unit,p.timing||'',...p.checks,p.next]:[])].join(' ').toLowerCase();
     return {id:p.id,rank,text,terms:tokens(text)};
   }).sort((a,b)=>a.rank-b.rank);
   const df=new Map();

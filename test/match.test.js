@@ -54,7 +54,8 @@ test('spring window and later-stage profile are distinct',()=>{
 });
 test('calendar files are well formed, preserve provider URLs and require dates',()=>{
   assert.throws(()=>calendar(program('hult')));
-  for(const p of programs.filter(p=>p.deadline)){
+  assert.throws(()=>calendar(program('colab')));
+  for(const p of programs.filter(p=>p.deadline&&!p.inferredYear)){
     const data=calendar(p,now).replace(/\r\n /g,'');
     assert.ok(data.startsWith('BEGIN:VCALENDAR\r\n'));
     assert.ok(data.includes('DTSTART;VALUE=DATE:'+p.deadline.replaceAll('-','')));

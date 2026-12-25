@@ -65,8 +65,9 @@ function saveButton(p){
 const badge=r=>`<span class="tag r${r.rank}">${r.rank===0?icon('check',15):''}${r.fit}</span>`;
 function timing(r){
   const p=r.p;
+  if(p.inferredYear)return 'Jan 6 – Feb 19 · Verify year';
   if(p.opens && dayIn(p.zone,new Date())<p.opens)return 'Opens '+date(p.opens)+' · Due '+date(p.deadline);
-  if(p.deadline)return (r.rank===5?'Closed ':'Due ')+date(p.deadline);
+  if(p.deadline)return (r.rank===5?'Closed ':'Due ')+date(p.deadline)+(p.time?' · '+p.time:'');
   return p.timing;
 }
 function stats(r){
@@ -87,7 +88,7 @@ function render(){
   const q=$('#query').value.trim().toLowerCase();
   const rows=programs.map(p=>({p,...assess(p,profile)})).filter(r=>{
     if(tab==='Saved'&&!saved.has(r.p.id))return false;
-    if(tab==='Deadlines'&&(!r.p.deadline||r.rank===5))return false;
+    if(tab==='Deadlines'&&(!r.p.deadline||r.p.inferredYear||r.rank===5))return false;
     return [r.p.name,r.p.org,r.p.type,r.p.why,r.p.about,r.p.award,r.fit].join(' ').toLowerCase().includes(q);
   });
   $('#filters').innerHTML=Object.entries(groups).map(([name,values],i)=>
@@ -138,7 +139,7 @@ function details(id){
     <h3>Next step</h3><p>${p.next}</p>
     ${p.more?link(p.more,'Additional rules'):''}
     <div class="actions">${link(p.url,'Official program page','primary')}${p.apply?link(p.apply,'Application','secondary'):''}
-    ${p.deadline&&r.rank!==5?'<button class="secondary" id="ics">Add deadline to calendar</button>':''}</div>
+    ${p.deadline&&!p.inferredYear&&r.rank!==5?'<button class="secondary" id="ics">Add deadline to calendar</button>':''}</div>
     <p>Reviewed ${date(reviewed)} · Confirm timing and terms with ${p.org}. Checklists are personal notes.</p>`);
   if($('#ics'))$('#ics').onclick=()=>{
     const url=URL.createObjectURL(new Blob([calendar(p)],{type:'text/calendar;charset=utf-8'}));

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abhilash Ankola · AI Product Management</title>
+<link rel="stylesheet" href="portfolio.css">
+<script defer src="catalog.js"></script><script defer src="match.js"></script>
+<script defer src="queries.js"></script><script defer src="retrieval.js"></script>
+<script defer src="portfolio.js"></script>
+</head>
+<body id="top">
+<header><a class="identity" href="#top"><b>AA</b> Abhilash Ankola</a>
+<nav><a href="#decision">Product</a><a href="#lab">Experiment</a><a href="#about">About</a></nav>
+<a class="launch" href="index.html">Try SeedScout <span>↗</span></a></header>
+<main>
+<section class="hero">
+<div><div class="label"><i></i> AI PRODUCT MANAGEMENT &nbsp; / &nbsp; CASE STUDY 01</div>
+<h1>Finding funding<br><em>worth the effort.</em></h1>
+<p>SeedScout helps student founders decide which grants to pursue, which to skip and what to check first.</p>
+<div class="act"><a href="#lab" class="primary">Run the experiment</a><a class="under" href="#decision">Read the case study</a></div></div>
+<img src="field.svg" alt="Illustration of a seedling growing from a folder of grant applications">
+</section>
+<div class="facts"><div><small>My role</small>Product lead</div><div><small>Stage</small>Private prototype</div><div><small>Scope</small>12 funding programs</div><div><small>Build spend</small>$0 incremental</div></div>
+<section id="decision">
+<div class="label">01 &nbsp; / &nbsp; PRODUCT DECISION</div>
+<h2>One deadline. Two decisions.</h2>
+<p class="intro">A solo Duke student finds two opportunities due January 25, 2027. One accepts a single founder. The other requires a team and institutional support. A deadline alone won’t tell them where to spend the evening.</p>
+<div class="switcher"><b>Try a different team size</b><div class="toggle" id="team"><button aria-pressed="true">Solo founder</button><button aria-pressed="false">Two students</button></div></div>
+<div class="pair" id="examples" aria-live="polite"></div>
+<p class="fine">Worked example · Duke graduate student at idea stage · December 24, 2026 snapshot. Providers make final eligibility decisions.</p>
+<div class="columns">
+<div><h3>Why start at Duke?</h3><p>I wanted to test one decision with founders I could reach on campus. A broad directory would be hard to keep accurate on a student budget. I chose six Duke programs and six outside opportunities, including a past cycle to test how the app handles expired dates.</p></div>
+<div><h3>What already exists?</h3><p><a href="https://entrepreneurship.duke.edu/startup-support/funding/">Duke I&E</a> offers tailored updates. <a href="https://useplop.com/">Plop</a> sells curated boards to university centers for $600 a year. <a href="https://www.signalraise.com/grants">Signal Raise</a> offers matching and deadline updates. My question is whether explaining a blocker helps students reject a poor fit sooner.</p></div>
+</div>
+</section>
+<section id="lab">
+<div class="label">02 &nbsp; / &nbsp; SEARCH EXPERIMENT</div>
+<h2>What should search read?</h2>
+<p class="intro">A student might ask for materials to build a prototype without knowing a grant’s name. I compared three ways to find the intended program, then tested whether searching the application checklist changed the result.</p>
+<div class="lab">
+<div class="switcher"><strong>Searchable fields</strong><div class="toggle" id="index"><button aria-pressed="true">Original</button><button aria-pressed="false">Expanded</button></div></div>
+<p id="fields" class="fine"></p>
+<label for="trial">Test a query</label>
+<select id="trial"></select>
+<form id="custom"><input aria-label="Search phrase" id="phrase" maxlength="200" required><button class="primary">Run search</button></form>
+<div id="target"></div>
+<div id="rankings" aria-live="polite"></div>
+<p class="fine">Ranked results use a fixed profile and include past cycles. A search result does not confirm eligibility. Custom searches stay in your browser and do not change the benchmark.</p>
+</div>
+<div class="switcher"><h3>How often did the target appear?</h3><select id="subset" aria-label="Query group"><option value="intent">24 descriptions</option><option value="name">12 program names</option><option value="all">All 36 queries</option></select></div>
+<div id="chart" aria-live="polite"></div>
+<p class="fine">Each bar counts a target appearing in the first three results. The darker segment counts first-place hits. Ties use default display order.</p>
+<details><summary>Inspect every query and target rank</summary><p>Ranks start at 1. A dash means the search omitted the target. This table follows the selected field set and query group.</p><div class="scroll"><table><thead><tr><th>Query and intended program</th><th>Phrase</th><th>Overlap</th><th>TF-IDF</th></tr></thead><tbody id="audit"></tbody></table></div><a id="download" download="seedscout-results.json">Download selected results (JSON)</a></details>
+<details><summary>Method, assumptions and limits</summary>
+<p>The AI assistant drafted all 36 examples and assigned one target per query with knowledge of the catalog. Other answers may be reasonable. The original search looks for a continuous phrase. Word overlap counts distinct matching words. TF-IDF gives extra weight to less common terms, then compares normalized vectors with cosine similarity.</p>
+<p>Both word methods ignore common words and single characters. Neither understands synonyms, negation or intent. The 12 catalog records determine word weights. Targets do not train the index. I checked the ranks separately with Python and <a href="https://scikit-learn.org/stable/modules/feature_extraction.html">scikit-learn</a>.</p>
+<p>The first comparison used the same seven fields. I tried expanding them after seeing the failures, so the second run is exploratory. Real student queries and independent relevance judgments are still missing.</p></details>
+</section>
+<section id="results"><div class="label">03 &nbsp; / &nbsp; LAUNCH DECISION</div>
+<h2>Keep the simpler search in play.</h2>
+<div class="columns"><div><h3>Why the weighted method didn’t win</h3><p>On the original fields, word overlap found 18 of 24 intended programs in the top three. TF-IDF found 17. All methods found all 12 named programs first. The weighted method missed the threshold I set for a pilot.</p><p>Adding more fields changed the trade-off. Overlap found 22 in the top three, versus 20 for TF-IDF. TF-IDF placed 20 first, versus 19 for overlap. I chose top three because the product helps students build a shortlist.</p></div>
+<div><h3>One failure that changed the plan</h3><p>The Co-Lab record mentions “materials” in its checklist. The original search ignored that field. Including it moved Co-Lab into second place for the prototype materials query with word overlap.</p><p>There was a cost. For a Texas investor pitch, Rice fell from fourth to eighth with overlap. Before changing the finder, I’d collect fresh queries and check which words actually signal intent.</p></div></div>
+<div class="callout"><h3>Where AI might earn its place</h3><p>A model could flag changed deadlines and award terms for an editor. Each proposed change would need a source passage and human sign-off. I would stop the pilot after any unsupported critical claim and require at least 25% less review time to continue. These are proposed criteria. No extraction model has shipped.</p></div>
+<div class="columns"><div><h3>Next user test</h3><p>Ask five founders to compare SeedScout with their normal search. Alternate which tool they try first. Record time, mistakes and whether they follow through a week later. The pilot target is four correct decisions out of five and a lower median time.</p></div>
+<div><h3>Business hypothesis</h3><p>Keep student access free during validation. Interview entrepreneurship center staff about time spent verifying listings. Only explore paid campus access if staff can identify measurable savings and a budget owner. No buyer demand or revenue has been established.</p></div></div>
+<details><summary>Review the 12 program sources</summary><p>Manually reviewed December 24, 2026. Dates may change. Co-Lab’s spring year is inferred and excluded from calendar exports in this build.</p><ol id="sources"></ol></details>
+</section>
+<section id="about"><div class="label">04 &nbsp; / &nbsp; ABOUT ME</div><h2>Abhilash Ankola</h2>
+<p class="intro">I’m a Duke Master of Engineering Management student. I spent about four years in Goldman Sachs Asset & Wealth Management, working on operations, analytics and risk governance. That experience shaped the question behind SeedScout. When should software make a recommendation, and when should it ask someone to check the evidence?</p>
+<p class="fine">I chose the student funding problem and set the $0 constraint. I used an AI assistant for source research, implementation, test design, analysis and writing. This is an independent project with no university or employer endorsement.</p>
+<div class="act"><a class="primary" href="index.html">Open the funding finder</a><a class="under" href="#top">Back to top</a></div>
+</section></main>
+<footer>Abhilash Ankola &nbsp; / &nbsp; Product portfolio &nbsp; · &nbsp; December 2026</footer>
+</body></html>

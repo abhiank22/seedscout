@@ -2,7 +2,7 @@
 
 **Abhilash Ankola · Product lead · December 2026 · Private prototype**
 
-I set a $0 build budget and chose a problem I could test directly with student founders. I used an AI coding assistant for research, implementation and testing. The product itself uses explicit matching rules. My next decision is whether a model can make it cheaper to keep those rules current without reducing trust.
+I set a $0 build budget and chose a problem I could test directly with student founders. I used an AI coding assistant for research, implementation and testing. The finder uses explicit matching rules. A separate [search experiment](product-brief.md) compares three retrieval methods. My next decision is whether a model can make it cheaper to keep those rules current without reducing trust.
 
 ## One founder, two applications
 
@@ -25,7 +25,7 @@ A grant directory is easy to replicate. The product hypothesis is that students 
 
 ## What the prototype proves
 
-The catalog has 12 records, including a past cycle. Nine automated tests pass. One test exercises 90 profiles against all 12 records, checking broad constraints across 1,080 combinations. Browser checks covered a profile change, saved state after reload, checklist updates, search and calendar download.
+The catalog has 12 records, including a past cycle. Fifteen automated tests pass, including six retrieval checks. One test exercises 90 profiles against all 12 records, checking broad constraints across 1,080 combinations. Browser checks covered a profile change, saved state after reload, checklist updates, search and calendar download.
 
 These results establish software behavior. They do not measure user adoption, match accuracy against an independent reviewer, or time saved. No paid API or hosting expense was incurred for the prototype.
 

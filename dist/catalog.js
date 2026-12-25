@@ -14,7 +14,7 @@ const programs = [
   {
     id:'colab', campus:true, mark:'Co', color:'#166750',org:'Duke Innovation Co-Lab',
     name:'Innovation Co-Lab Grants', type:'Grant', award:'A few hundred', unit:'USD per project, typical',
-    opens:'2027-01-06',deadline:'2027-02-19',zone:'America/New_York',url:'https://colab.duke.edu/grants/',
+    inferredYear:true,opens:'2027-01-06',deadline:'2027-02-19',zone:'America/New_York',url:'https://colab.duke.edu/grants/',
     why:'Individuals and teams can seek money for early builds, including short-term software costs.',
     about:'Duke lists a spring window of January 6 to February 19. The year is inferred from the winter closure notice. Verify the dates before applying. Marketing, travel and stipends are outside the program.',
     checks:['I am starting a hands-on project that uses Co-Lab expertise.','I have a budget for materials, prototyping or short-term software.'],
@@ -68,7 +68,7 @@ const programs = [
   {
     id:'pioneer',mark:'V',color:'#19687a',org:'VentureWell',
     name:'E-Team Program · Pioneer',type:'Grant',award:'$5,000',unit:'to the institution',min:2,
-    deadline:'2027-01-25',zone:'America/New_York',url:'https://venturewell.org/student-grants/e-team-guidelines/',
+    deadline:'2027-01-25',zone:'America/New_York',time:'11:59 PM ET',url:'https://venturewell.org/student-grants/e-team-guidelines/',
     more:'https://venturewell.org/student-grants/e-team-program-frequently-asked-questions/',
     why:'Student-led teams with a technical invention and a path to social or environmental impact.',
     about:'New teams start at Pioneer. A US institution receives the grant. Ordinary apps without meaningful technical innovation or impact are unlikely to fit. Confirm enrollment when funds are disbursed.',
