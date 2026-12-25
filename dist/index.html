@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SeedScout · Student startup funding</title>
+<meta name="description" content="Check startup funding requirements, save programs and track deadlines as a student founder.">
+<link rel="stylesheet" href="style.css">
+<script defer src="catalog.js"></script><script defer src="match.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+<div class="brand"><svg width="34" height="36" viewBox="0 0 34 36" aria-hidden="true"><path fill="#157655" d="M16 34C17 18 5 25 2 11c10-1 17 4 16 16C16 12 18 3 33 2c0 12-6 17-13 19l-1 13z"/><path fill="#91bb56" d="M17 14Q3 13 5 1q12 0 12 13"/></svg>SeedScout</div>
+<nav aria-label="Funding views"><button data-tab="Discover" data-icon="compass">Discover</button><button data-tab="Saved" data-icon="bookmark">Saved <span id="count">0</span></button><button data-tab="Deadlines" data-icon="calendar">Deadlines</button></nav>
+<button id="help" data-icon="help" class="quiet">How it works</button>
+</div></header>
+<main class="wrap">
+<section class="hero">
+<div class="kicker">STUDENT FOUNDER HUB</div>
+<h1>Find startup funding</h1>
+<p>See which programs fit your venture and what to do next.</p>
+<button id="edit" class="profile" aria-label="Edit founder profile"></button>
+</section>
+<div id="warning" role="status"></div>
+<div class="layout">
+<aside><div class="filter-title"><button id="filterToggle" data-icon="filter" aria-expanded="true">Filters</button><button class="link" id="reset">Reset</button></div>
+<div id="filters"></div></aside>
+<section class="results" aria-label="Opportunities">
+<div class="tools">
+<label class="search"><span id="magnify"></span><input type="search" placeholder="Search funding opportunities" aria-label="Search funding opportunities" id="query" maxlength="100"></label>
+<label class="sort"><select id="sort" aria-label="Sort results"><option value="fit">Best match</option><option value="date">Deadline first</option><option value="name">Name A–Z</option></select></label></div>
+<div class="heading"><h2 id="total" aria-live="polite"></h2><button class="link" data-icon="shield" id="sources">Official sources</button></div>
+<div id="cards"></div></section>
+</div>
+<footer>Independent student project · Last source review December 24, 2026 · Verify eligibility and dates with each provider.</footer>
+</main>
+<dialog id="modal" aria-labelledby="dialogTitle"></dialog>
+<div id="toast" role="status"></div>
+</body></html>
