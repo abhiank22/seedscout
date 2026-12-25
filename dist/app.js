@@ -49,6 +49,7 @@ const facet=(r,i)=>[r.fit,r.p.type,r.p.campus?'Duke only':'Across campuses'][i];
 const match=(r,except)=>selected.every((s,i)=>i===except||!s.size||s.has(facet(r,i)));
 function reset(){
   selected.forEach(s=>s.clear());
+  $('#hideBlocked').checked=false;
   $('#query').value='';
   $('#sort').value=tab==='Deadlines'?'date':'fit';
   render();
@@ -78,7 +79,8 @@ function card(r){
   const done=p.checks.filter((_,i)=>progress.has(p.id+i)).length;
   return `<article class="card"><div class="row"><div aria-hidden="true" class="mark" style="--color:${p.color}">${p.mark}</div>
     <div class="title"><p>${p.org}</p><h3><button data-detail="${p.id}">${p.name}</button></h3></div>${saveButton(p)}</div>
-    ${stats(r)}<p class="why">${r.why}</p><div class="foot"><div class="tags">${badge(r)}<span class="tag kind">${p.type}</span>${done?'<span class="tag">'+done+'/'+p.checks.length+' checked</span>':''}</div>
+    ${stats(r)}<p class="why">${r.why}</p>
+    ${r.shared.length?'<p class="matched">Matched words · '+r.shared.slice(0,6).join(', ')+'</p>':''}<div class="foot"><div class="tags">${badge(r)}<span class="tag kind">${p.type}</span>${done?'<span class="tag">'+done+'/'+p.checks.length+' checked</span>':''}</div>
     <button class="more" data-detail="${p.id}">View details</button></div></article>`;
 }
 function render(){
@@ -86,11 +88,12 @@ function render(){
   $('#count').textContent=saved.size;
   $('#edit').innerHTML=icon('school')+'<b>'+profile.school+'</b><i></i><span class="degree">'+profile.degree+'</span><i></i>'+profile.team+'<i></i>'+profile.stage+'<span class="edit">'+icon('pen',15)+' Edit</span>';
   const q=$('#query').value.trim().toLowerCase();
-  const rows=programs.map(p=>({p,...assess(p,profile)})).filter(r=>{
+  const candidates=programs.map(p=>({p,...assess(p,profile)})).filter(r=>{
     if(tab==='Saved'&&!saved.has(r.p.id))return false;
     if(tab==='Deadlines'&&(!r.p.deadline||r.p.inferredYear||r.rank===5))return false;
-    return [r.p.name,r.p.org,r.p.type,r.p.why,r.p.about,r.p.award,r.fit].join(' ').toLowerCase().includes(q);
+    return true;
   });
+  const rows=rankPrograms(candidates,q,$('#hideBlocked').checked);
   $('#filters').innerHTML=Object.entries(groups).map(([name,values],i)=>
     '<fieldset><legend>'+name+'</legend>'+values.map((v,j)=>{
       const num=rows.filter(r=>match(r,i)&&facet(r,i)===v).length;
@@ -99,7 +102,11 @@ function render(){
   if(focus) $('[data-filter="'+focus+'"]')?.focus({preventScroll:true});
   const items=rows.filter(r=>match(r));
   const order=$('#sort').value;
-  items.sort((a,b)=>order==='date'?(a.p.deadline||'z').localeCompare(b.p.deadline||'z'):order==='name'?a.p.name.localeCompare(b.p.name):a.rank-b.rank);
+  if(order==='date'){
+    const dateKey=r=>r.rank===5?'zz':r.p.inferredYear?'z':r.p.deadline||'z';
+    items.sort((a,b)=>dateKey(a).localeCompare(dateKey(b)));
+  }
+  if(order==='name')items.sort((a,b)=>a.p.name.localeCompare(b.p.name));
   const n=items.length;
   $('#total').textContent=n+' '+(tab==='Discover'?(n===1?'opportunity':'opportunities'):(tab==='Saved'?'saved program':'upcoming deadline')+(n===1?'':'s'));
   const needSave=tab==='Saved'&&!saved.size;
@@ -148,7 +155,7 @@ function details(id){
 }
 function help(){
   dialog('How matching works',`<p>SeedScout covers selected Duke programs and opportunities available across campuses. Edit your profile to test a different scenario.</p>
-    <h3>How to read the labels</h3><p>Likely fit means the basic profile looks compatible. Check fit means a program has extra conditions. Missing criteria flags a campus or team mismatch. Coming soon and Past cycle refer to published dates.</p>
+    <h3>Search by need</h3><p>Try “prototype materials” or “community project”. Best match favors names, exact phrases and shared words, including checklist items. Word matches can include exclusions. Review each program’s rules.</p><h3>How to read the labels</h3><p>Likely fit means the basic profile looks compatible. Check fit means a program has extra conditions. Missing criteria flags a campus or team mismatch. Coming soon and Past cycle refer to published dates.</p>
     <p>Deadlines lists dated opportunities across the catalog, even if your team needs changes. Calendar events are all-day markers. Confirm the exact cutoff on the official page.</p>
     <h3>Official sources</h3><p>We manually reviewed the providers’ pages on ${date(reviewed)}. This catalog does not update automatically. Open any program for its source, suggested next step and checklist.</p>
     <p>Prize pools cover multiple awards. Program fit cannot establish eligibility, work authorization or a funding guarantee.</p>
@@ -187,6 +194,7 @@ modal.onchange=e=>{
 };
 $('#reset').onclick=reset;
 $('#query').oninput=render;
+$('#hideBlocked').onchange=render;
 $('#sort').onchange=render;
 $('#help').onclick=help;
 $('#sources').onclick=()=>dialog('Official sources',
