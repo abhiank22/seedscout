@@ -1,0 +1,433 @@
+{
+  "all": [
+    {
+      "method": "phrase",
+      "n": 36,
+      "first": 12,
+      "top3": 12,
+      "mrr": 0.3333
+    },
+    {
+      "method": "overlap",
+      "n": 36,
+      "first": 25,
+      "top3": 30,
+      "mrr": 0.7662
+    },
+    {
+      "method": "weighted",
+      "n": 36,
+      "first": 25,
+      "top3": 29,
+      "mrr": 0.7532
+    }
+  ],
+  "intent": [
+    {
+      "method": "phrase",
+      "n": 24,
+      "first": 0,
+      "top3": 0,
+      "mrr": 0
+    },
+    {
+      "method": "overlap",
+      "n": 24,
+      "first": 13,
+      "top3": 18,
+      "mrr": 0.6493
+    },
+    {
+      "method": "weighted",
+      "n": 24,
+      "first": 13,
+      "top3": 17,
+      "mrr": 0.6299
+    }
+  ],
+  "name": [
+    {
+      "method": "phrase",
+      "n": 12,
+      "first": 12,
+      "top3": 12,
+      "mrr": 1
+    },
+    {
+      "method": "overlap",
+      "n": 12,
+      "first": 12,
+      "top3": 12,
+      "mrr": 1
+    },
+    {
+      "method": "weighted",
+      "n": 12,
+      "first": 12,
+      "top3": 12,
+      "mrr": 1
+    }
+  ],
+  "rows": [
+    {
+      "id": "showcase",
+      "query": "Duke Startup Showcase",
+      "kind": "name",
+      "ranks": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "showcase",
+      "query": "Can I pitch my idea on campus without a teammate?",
+      "kind": "intent",
+      "ranks": [
+        0,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "showcase",
+      "query": "feedback from judges on my startup",
+      "kind": "intent",
+      "ranks": [
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "colab",
+      "query": "Co-Lab",
+      "kind": "name",
+      "ranks": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "colab",
+      "query": "I need materials to build my first prototype",
+      "kind": "intent",
+      "ranks": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "colab",
+      "query": "short term software and hardware costs",
+      "kind": "intent",
+      "ranks": [
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "awesome",
+      "query": "Awesome Foundation",
+      "kind": "name",
+      "ranks": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "awesome",
+      "query": "A little money for our neighborhood community project",
+      "kind": "intent",
+      "ranks": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "awesome",
+      "query": "How can a local group get a grant without giving up ownership?",
+      "kind": "intent",
+      "ranks": [
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "emergent",
+      "query": "Emergent Ventures",
+      "kind": "name",
+      "ranks": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "emergent",
+      "query": "Where is AI limited to proofreading?",
+      "kind": "intent",
+      "ranks": [
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "emergent",
+      "query": "I am a teenager with a big social idea",
+      "kind": "intent",
+      "ranks": [
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "launch",
+      "query": "Launch for Early-Stage Founders",
+      "kind": "name",
+      "ranks": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "launch",
+      "query": "I want coaching every other week",
+      "kind": "intent",
+      "ranks": [
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "launch",
+      "query": "A student founder group by invitation with money each semester",
+      "kind": "intent",
+      "ranks": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "activation",
+      "query": "Venture Activation Fund",
+      "kind": "name",
+      "ranks": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "activation",
+      "query": "My coach can nominate me for professional services",
+      "kind": "intent",
+      "ranks": [
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "activation",
+      "query": "help paying for expert advice on a venture",
+      "kind": "intent",
+      "ranks": [
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "medici",
+      "query": "Medici Project",
+      "kind": "name",
+      "ranks": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "medici",
+      "query": "Can I get a stipend for something outside of class?",
+      "kind": "intent",
+      "ranks": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "medici",
+      "query": "student side project independent of school credit",
+      "kind": "intent",
+      "ranks": [
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "pioneer",
+      "query": "VentureWell",
+      "kind": "name",
+      "ranks": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "pioneer",
+      "query": "Our invention has an environmental impact and faculty support",
+      "kind": "intent",
+      "ranks": [
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "pioneer",
+      "query": "a university receives money for technology commercialization",
+      "kind": "intent",
+      "ranks": [
+        0,
+        2,
+        4
+      ]
+    },
+    {
+      "id": "rice",
+      "query": "Rice Business Plan Competition",
+      "kind": "name",
+      "ranks": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "rice",
+      "query": "We have a prototype and want to pitch to investors in Texas",
+      "kind": "intent",
+      "ranks": [
+        0,
+        4,
+        5
+      ]
+    },
+    {
+      "id": "rice",
+      "query": "Does previous equity raised affect my application in Houston?",
+      "kind": "intent",
+      "ranks": [
+        0,
+        2,
+        2
+      ]
+    },
+    {
+      "id": "hult",
+      "query": "Hult Prize",
+      "kind": "name",
+      "ranks": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "hult",
+      "query": "four students building a business for a UN goal",
+      "kind": "intent",
+      "ranks": [
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "hult",
+      "query": "international contest for a social enterprise",
+      "kind": "intent",
+      "ranks": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "follow",
+      "query": "Follow on Funding Award",
+      "kind": "name",
+      "ranks": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "follow",
+      "query": "I completed New Ventures Develop and have another year left",
+      "kind": "intent",
+      "ranks": [
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "follow",
+      "query": "money after finishing a Duke entrepreneurship program",
+      "kind": "intent",
+      "ranks": [
+        0,
+        3,
+        3
+      ]
+    },
+    {
+      "id": "interplay",
+      "query": "Interplay Fellows",
+      "kind": "name",
+      "ranks": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "interplay",
+      "query": "I plan to work full time after graduation",
+      "kind": "intent",
+      "ranks": [
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "interplay",
+      "query": "Which fellowship pays in two installments?",
+      "kind": "intent",
+      "ranks": [
+        0,
+        2,
+        2
+      ]
+    }
+  ]
+}
