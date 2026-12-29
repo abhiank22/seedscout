@@ -1,5 +1,11 @@
 # Changelog
 
+## v13.0.0 · December 28, 2026
+
+Fixed written magnitudes such as $2 million in minimum award filters. Explicit timing, eligibility and preparation requests now constrain the local coach. Added a single-request Duke test, exportable drafts with supporting excerpts and checks for amounts, qualifiers and private identifiers.
+
+[Validation report](docs/validation/README.md) includes the failed cases. Duke authentication and inference still require a private session. Source snapshot of private deployment 13 at `1d579ecd4fe1100f09c6c19878eca47b3932fa33`.
+
 ## v12.0.0 · December 28, 2026
 
 Added model review, estimated token costs, rating-based model selection and a downloadable evaluation report. Applied minimum award filters before ranking and separated individual awards from prize pools.

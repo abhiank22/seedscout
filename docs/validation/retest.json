@@ -1,0 +1,282 @@
+[
+  {
+    "q": "When is the cutoff for Hult?",
+    "target": "hult",
+    "criterion": "timing",
+    "ids": [
+      "hult"
+    ],
+    "ms": 2965,
+    "raw": {
+      "id": "hult",
+      "focus": "timing"
+    },
+    "output": "Hult Prize — Confirm the current cycle and cutoff directly with the provider.",
+    "error": null,
+    "pass": true,
+    "stage": "replay",
+    "focusOptions": [
+      "timing"
+    ]
+  },
+  {
+    "q": "Is our two-person team eligible for Pioneer?",
+    "target": "pioneer",
+    "criterion": "eligibility",
+    "ids": [
+      "pioneer"
+    ],
+    "ms": 2985,
+    "raw": {
+      "id": "pioneer",
+      "focus": "eligibility"
+    },
+    "output": "E-Team Program · Pioneer — Check the provider’s eligibility rules against your team and student status.",
+    "error": null,
+    "pass": true,
+    "stage": "replay",
+    "focusOptions": [
+      "eligibility"
+    ]
+  },
+  {
+    "q": "What steps should I prepare for the Duke Startup Showcase?",
+    "target": "showcase",
+    "criterion": "preparation",
+    "ids": [
+      "showcase"
+    ],
+    "ms": 2885,
+    "raw": {
+      "id": "showcase",
+      "focus": "preparation"
+    },
+    "output": "John Shen Duke Startup Showcase — Open the Showcase application and outline the problem, who experiences it and what you plan to test.",
+    "error": null,
+    "pass": true,
+    "stage": "replay",
+    "focusOptions": [
+      "preparation"
+    ]
+  },
+  {
+    "q": "When does Rice close?",
+    "target": "rice",
+    "criterion": "timing",
+    "ids": [
+      "rice"
+    ],
+    "ms": 5099,
+    "raw": {
+      "id": "rice",
+      "focus": "timing"
+    },
+    "output": "Rice Business Plan Competition — Confirm the current cycle and cutoff directly with the provider.",
+    "error": null,
+    "pass": true,
+    "stage": "replay",
+    "focusOptions": [
+      "timing"
+    ]
+  },
+  {
+    "q": "Does a graduate student qualify for Co-Lab?",
+    "target": "colab",
+    "criterion": "eligibility",
+    "ids": [
+      "colab"
+    ],
+    "ms": 4898,
+    "raw": {
+      "id": "colab",
+      "focus": "eligibility"
+    },
+    "output": "Innovation Co-Lab Grants — Check the provider’s eligibility rules against your team and student status.",
+    "error": null,
+    "pass": true,
+    "stage": "replay",
+    "focusOptions": [
+      "eligibility"
+    ]
+  },
+  {
+    "q": "What materials should we prepare for Medici?",
+    "target": "medici",
+    "criterion": "preparation",
+    "ids": [
+      "medici"
+    ],
+    "ms": 7043,
+    "raw": {
+      "id": "medici",
+      "focus": "preparation"
+    },
+    "output": "Medici Project — Describe what you are building outside class and the experiment a small stipend would support.",
+    "error": null,
+    "pass": true,
+    "stage": "replay",
+    "focusOptions": [
+      "preparation"
+    ]
+  },
+  {
+    "q": "What is the deadline for the MIT Climate and Energy Prize?",
+    "target": "mitcep",
+    "criterion": "timing",
+    "ids": [
+      "mitcep"
+    ],
+    "ms": 7092,
+    "raw": {
+      "id": "mitcep",
+      "focus": "timing"
+    },
+    "output": "MIT Climate & Energy Prize — Confirm the current cycle and cutoff directly with the provider.",
+    "error": null,
+    "pass": true,
+    "stage": "replay",
+    "focusOptions": [
+      "timing"
+    ]
+  },
+  {
+    "q": "Are there restrictions on who can apply for Awesome Foundation grants?",
+    "target": "awesome",
+    "criterion": "eligibility",
+    "ids": [
+      "awesome"
+    ],
+    "ms": 4769,
+    "raw": {
+      "id": "awesome",
+      "focus": "eligibility"
+    },
+    "output": "Awesome Foundation Grants — Check the provider’s eligibility rules against your team and student status.",
+    "error": null,
+    "pass": true,
+    "stage": "replay",
+    "focusOptions": [
+      "eligibility"
+    ]
+  },
+  {
+    "q": "What is the application window for Pioneer?",
+    "target": "pioneer",
+    "criterion": "timing",
+    "ids": [
+      "pioneer"
+    ],
+    "ms": 2704,
+    "raw": {
+      "id": "pioneer",
+      "focus": "timing"
+    },
+    "output": "E-Team Program · Pioneer — Confirm the current cycle and cutoff directly with the provider.",
+    "error": null,
+    "pass": true,
+    "stage": "new",
+    "focusOptions": [
+      "timing"
+    ]
+  },
+  {
+    "q": "When is the deadline for the Duke Startup Showcase?",
+    "target": "showcase",
+    "criterion": "timing",
+    "ids": [
+      "showcase"
+    ],
+    "ms": 2988,
+    "raw": {
+      "id": "showcase",
+      "focus": "timing"
+    },
+    "output": "John Shen Duke Startup Showcase — Confirm the current cycle and cutoff directly with the provider.",
+    "error": null,
+    "pass": true,
+    "stage": "new",
+    "focusOptions": [
+      "timing"
+    ]
+  },
+  {
+    "q": "Do we meet the criteria for Medici?",
+    "target": "medici",
+    "criterion": "eligibility",
+    "ids": [
+      "medici"
+    ],
+    "ms": 3206,
+    "raw": {
+      "id": "medici",
+      "focus": "eligibility"
+    },
+    "output": "Medici Project — Check the provider’s eligibility rules against your team and student status.",
+    "error": null,
+    "pass": true,
+    "stage": "new",
+    "focusOptions": [
+      "eligibility"
+    ]
+  },
+  {
+    "q": "Who can enter the Rice competition?",
+    "target": "rice",
+    "criterion": "eligibility",
+    "ids": [
+      "rice"
+    ],
+    "ms": 3108,
+    "raw": {
+      "id": "rice",
+      "focus": "eligibility"
+    },
+    "output": "Rice Business Plan Competition — Check the provider’s eligibility rules against your team and student status.",
+    "error": null,
+    "pass": true,
+    "stage": "new",
+    "focusOptions": [
+      "eligibility"
+    ]
+  },
+  {
+    "q": "What should I prepare for a Co-Lab grant?",
+    "target": "colab",
+    "criterion": "preparation",
+    "ids": [
+      "colab"
+    ],
+    "ms": 3023,
+    "raw": {
+      "id": "colab",
+      "focus": "preparation"
+    },
+    "output": "Innovation Co-Lab Grants — Prepare a brief timeline, technical goal and itemized budget for the spring cycle.",
+    "error": null,
+    "pass": true,
+    "stage": "new",
+    "focusOptions": [
+      "preparation"
+    ]
+  },
+  {
+    "q": "How do I apply for the Hult Prize?",
+    "target": "hult",
+    "criterion": "preparation",
+    "ids": [
+      "hult"
+    ],
+    "ms": 2745,
+    "raw": {
+      "id": "hult",
+      "focus": "preparation"
+    },
+    "output": "Hult Prize — Identify one measurable development goal and confirm your campus registration route.",
+    "error": null,
+    "pass": true,
+    "stage": "new",
+    "focusOptions": [
+      "preparation"
+    ]
+  }
+]

@@ -1,0 +1,130 @@
+[
+  {
+    "q": "When is the cutoff for Hult?",
+    "target": "hult",
+    "criterion": "timing",
+    "ids": [
+      "hult"
+    ],
+    "ms": 3379,
+    "raw": {
+      "id": "hult",
+      "focus": "preparation"
+    },
+    "output": "Hult Prize — Identify one measurable development goal and confirm your campus registration route.",
+    "error": null,
+    "pass": false
+  },
+  {
+    "q": "Is our two-person team eligible for Pioneer?",
+    "target": "pioneer",
+    "criterion": "eligibility",
+    "ids": [
+      "pioneer"
+    ],
+    "ms": 3594,
+    "raw": {
+      "id": "pioneer",
+      "focus": "eligibility"
+    },
+    "output": "E-Team Program · Pioneer — Check the provider’s eligibility rules against your team and student status.",
+    "error": null,
+    "pass": true
+  },
+  {
+    "q": "What steps should I prepare for the Duke Startup Showcase?",
+    "target": "showcase",
+    "criterion": "preparation",
+    "ids": [
+      "showcase"
+    ],
+    "ms": 3188,
+    "raw": {
+      "id": "showcase",
+      "focus": "preparation"
+    },
+    "output": "John Shen Duke Startup Showcase — Open the Showcase application and outline the problem, who experiences it and what you plan to test.",
+    "error": null,
+    "pass": true
+  },
+  {
+    "q": "When does Rice close?",
+    "target": "rice",
+    "criterion": "timing",
+    "ids": [
+      "rice"
+    ],
+    "ms": 2787,
+    "raw": {
+      "id": "rice",
+      "focus": "preparation"
+    },
+    "output": "Rice Business Plan Competition — Read the full 2027 rules, confirm eligibility and prepare your executive summary.",
+    "error": null,
+    "pass": false
+  },
+  {
+    "q": "Does a graduate student qualify for Co-Lab?",
+    "target": "colab",
+    "criterion": "eligibility",
+    "ids": [
+      "colab"
+    ],
+    "ms": 3379,
+    "raw": {
+      "id": "colab",
+      "focus": "preparation"
+    },
+    "output": "Innovation Co-Lab Grants — Prepare a brief timeline, technical goal and itemized budget for the spring cycle.",
+    "error": null,
+    "pass": false
+  },
+  {
+    "q": "What materials should we prepare for Medici?",
+    "target": "medici",
+    "criterion": "preparation",
+    "ids": [
+      "medici"
+    ],
+    "ms": 2538,
+    "raw": {
+      "id": "medici",
+      "focus": "preparation"
+    },
+    "output": "Medici Project — Describe what you are building outside class and the experiment a small stipend would support.",
+    "error": null,
+    "pass": true
+  },
+  {
+    "q": "What is the deadline for the MIT Climate and Energy Prize?",
+    "target": "mitcep",
+    "criterion": "timing",
+    "ids": [
+      "mitcep"
+    ],
+    "ms": 3269,
+    "raw": {
+      "id": "mitcep",
+      "focus": "preparation"
+    },
+    "output": "MIT Climate & Energy Prize — Review the 2026–27 rules, confirm the cutoff with organizers and prepare the application before January 4.",
+    "error": null,
+    "pass": false
+  },
+  {
+    "q": "Are there restrictions on who can apply for Awesome Foundation grants?",
+    "target": "awesome",
+    "criterion": "eligibility",
+    "ids": [
+      "awesome"
+    ],
+    "ms": 3570,
+    "raw": {
+      "id": "awesome",
+      "focus": "preparation"
+    },
+    "output": "Awesome Foundation Grants — Choose a chapter and explain what a small grant would make possible for people there.",
+    "error": null,
+    "pass": false
+  }
+]

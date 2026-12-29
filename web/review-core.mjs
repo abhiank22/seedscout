@@ -45,3 +45,14 @@ export async function compare(tasks,models,request,signal,report){
   }
  }
 }
+
+// Export only explicitly allowed fields from the fixed comparison. No free-form chat or session payload.
+export function evidenceRows(rows,tasks){
+ return rows.map(({index,model,ms,usage,outcome,grade,points})=>{
+  const [question,sourceIds,rubric]=tasks[index];
+  return {index,model,question,sourceIds,rubric,ms,outcome,grade,
+   usage:usage?{input:usage.input,output:usage.output}:null,
+   citations:points.map(p=>p.id),
+   evidence:points.map(({id,answer,evidence})=>({id,answer,excerpt:evidence}))};
+ });
+}

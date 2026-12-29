@@ -1,4 +1,4 @@
-import {stats,choose,compare,estimate} from './review-core.mjs';
+import {stats,choose,compare,estimate,evidenceRows} from './review-core.mjs';
 import {tasks} from './scenarios.mjs';
 const make=(tag,text='',className='')=>{
  const n=document.createElement(tag);n.textContent=text;n.className=className;return n;
@@ -26,7 +26,7 @@ export function createReview({container,kind,back,available,run,onSelect,connect
  for(const [q] of tasks)questions.append(make('p',q));
  intro.append(pilot,questions);
  const exportButton=button('Download results',()=>{
-  const data={site:kind,suite:'2026-12-28.1',startedAt:stamp,local,models,metrics:models.map(m=>stats(rows,m)),rows:rows.map(({points,...r})=>({...r,question:tasks[r.index][0],sourceIds:tasks[r.index][1],citations:points.map(p=>p.id)})),priceDate:'2026-12-28',recommendation:choose(rows,models,tasks.length)};
+  const data={site:kind,suite:'2026-12-28.2',startedAt:stamp,local,models,metrics:models.map(m=>stats(rows,m)),rows:evidenceRows(rows,tasks),scope:'Fixed public questions. A matched excerpt alone does not establish factual accuracy.',priceDate:'2026-12-28',recommendation:choose(rows,models,tasks.length)};
   const a=make('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download=kind+'-review.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
  });
  const clear=button('Clear run',()=>{rows=[];models=[];stamp=null;progress.textContent='';render();controls()});
@@ -49,7 +49,7 @@ export function createReview({container,kind,back,available,run,onSelect,connect
   inputs.replaceChildren();buttons.replaceChildren();
   const options=available();
   if(task){buttons.append(button('Stop comparison',()=>task?.abort()));return}
-  if(rows.length){inputs.append(make('small','Download this run before clearing it to start another comparison.'));return}
+  if(rows.length){inputs.append(make('small','Download includes drafts, cited excerpts and ratings for the fixed questions. Clear this run to start another test.'));return}
   if(!options.length){
    buttons.append(button('Connect Duke AI',()=>{back();connect()},'rv-primary'));
    inputs.append(make('small','Local results are ready. Live evaluation requires an authorized, unfunded Duke key.'));return;
@@ -62,7 +62,8 @@ export function createReview({container,kind,back,available,run,onSelect,connect
   const a=pick(0),b=options.length>1?pick(1):null;
   const start=button('Run '+(b?'6':'3')+' Duke requests',()=>perform(b?[a.value,b.value]:[a.value]),'rv-primary');
   a.onchange=()=>{start.disabled=!!b&&a.value===b.value};if(b)b.onchange=a.onchange;
-  buttons.append(start,make('small','Uses your allowance. One request at a time. Stop cancels pending work.'));
+  const single=button('Test model A once',()=>perform([a.value],tasks.slice(0,1)));
+  buttons.append(single,start,make('small','The single test runs the first question only. Each request uses your Duke allowance. No automatic retries.'));
  }
  function score(){
   summary.replaceChildren();decision.replaceChildren();
@@ -83,7 +84,7 @@ export function createReview({container,kind,back,available,run,onSelect,connect
   }
  }
  function render(){
-  score();results.replaceChildren();clear.hidden=!rows.length||!!task;exportButton.hidden=!!task;
+  score();results.replaceChildren();clear.hidden=!rows.length||!!task;exportButton.hidden=!!task||!rows.length;
   for(const [i,[question,ids,rubric]] of tasks.entries()){
    const group=rows.filter(x=>x.index===i);if(!group.length)continue;
    const block=make('section','','rv-case');block.append(make('b',question),make('small',rubric));
@@ -107,13 +108,13 @@ export function createReview({container,kind,back,available,run,onSelect,connect
    results.append(block);
   }
  }
- async function perform(selected){
+ async function perform(selected,questions=tasks){
   if(task||rows.length)return;
   task=new AbortController();stamp=new Date().toISOString();models=selected;
-  const n=models.length*tasks.length;
+  const n=models.length*questions.length;
   controls();render();progress.textContent='Running 1 of '+n+'…';
   try{
-   await compare(tasks,models,run,task.signal,row=>{
+   await compare(questions,models,run,task.signal,row=>{
     rows.push(row);progress.textContent=rows.length===n?'Finishing…':'Running '+(rows.length+1)+' of '+n+'…';
    });
    progress.textContent=(task.signal.aborted||rows.length<n||!['checked','unsupported'].includes(rows.at(-1)?.outcome)?'Stopped':'Complete')+' · '+rows.length+' of '+n+' requests attempted';

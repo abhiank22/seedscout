@@ -93,3 +93,28 @@ test('a short excerpt cut mid-amount cannot validate a smaller award',async()=>{
  const r=await dukeGateway(req('answer',data),env,subset,()=>completion({...point,answer:'Amount $5',evidence:'The award was $5'}));
  assert.equal(r.status,422);
 });
+
+test('amount qualifiers and magnitude must survive a Duke paraphrase',async()=>{
+ const data=await payload();
+ for(const [text,wrong] of [
+  ['The total prize pool is $50,000.','The award is $50,000.'],
+  ['The institution receives $5,000.','The founder gets $5,000.'],
+  ['Up to $1,000 is available.','Receive $1,000.'],
+  ['The chapter offers $2 million.','The chapter offers $2.'],
+  ['The chapter offers $2.','The chapter offers $2 million.']
+ ]){
+  const subset={kind:library.kind,records:[{...row,text}]};
+  for(const [answer,expected] of [[wrong,422],[text,200]]){
+   const resp=await dukeGateway(req('answer',data),env,subset,()=>completion({...point,answer,evidence:text}));
+   assert.equal(resp.status,expected,answer);
+  }
+ }
+});
+test('a private identifier or credential label does not reach Duke',async()=>{
+ const data=await payload();let sent=0;
+ for(const question of ['Here is my API key','Access token for the app','SSN 000-00-0000','My passcode is private','ＰＡＳＳＷＯＲＤ']){
+  const resp=await dukeGateway(req('answer',{...data,question}),env,library,()=>sent++);
+  assert.equal(resp.status,400);
+ }
+ assert.equal(sent,0);
+});

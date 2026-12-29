@@ -80,3 +80,32 @@ test('changing team size revisits the pool and removing the minimum restores the
  assert.ok(turn('What if we are two students?').includes('pioneer'));
  assert.ok(turn('Remove the minimum').includes('awesome'));assert.equal(state.minimum,null);
 });
+
+import {evidenceRows} from './web/review-core.mjs';
+test('single test makes one request and exports a reviewable draft without session metadata',async()=>{
+ const rows=[];let calls=0;
+ const [question,[id]]=tasks[0];
+ await compare(tasks.slice(0,1),[models[0]],async p=>{
+  calls++;assert.equal(p.question,question);
+  return {points:[{id,answer:'A public draft',evidence:'An exact excerpt',extra:'PRIVATE'}],usage:{input:1,output:2,other:'PRIVATE'}};
+ },new AbortController().signal,r=>rows.push({...r,session:'PRIVATE'}));
+ const report=evidenceRows(rows,tasks);
+ assert.equal(calls,1);assert.equal(report.length,1);assert.equal(report[0].grade,null);
+ assert.equal(report[0].evidence[0].excerpt,'An exact excerpt');
+ assert.equal(report[0].question,question);assert.ok(!JSON.stringify(report).includes('PRIVATE'));
+ assert.equal(choose(rows,[models[0]],tasks.length),null);
+});
+test('spelled-out funding magnitudes respect award units and strict thresholds',()=>{
+ for(const [q,dollars] of [['at least $2 million',2e6],['over 1.5 million',1.5e6],['no less than 5 thousand',5000],['more than $1 billion',1e9]]){
+  assert.equal(chat.amountFilter(q)?.dollars,dollars,q);
+ }
+ const r=chat.respond('Find competitions for three students paying at least $2 million',chat.init(match.defaults));
+ assert.match(r.text,/No matching award/);assert.match(r.text,/2,000,000/);assert.ok(!r.cards)
+});
+test('a date, eligibility or checklist question constrains the local coach without forcing mixed prompts',()=>{
+ assert.deepEqual(chat.allowedFocus('What is the deadline for this?'),['timing']);
+ assert.deepEqual(chat.allowedFocus('Who can apply?'),['eligibility']);
+ assert.deepEqual(chat.allowedFocus('How can I apply?'),['preparation']);
+ assert.equal(chat.allowedFocus('Send eligibility criteria and deadlines').length,3);
+ assert.equal(chat.allowedFocus('Tell me more').length,3);
+});
