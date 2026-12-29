@@ -20,16 +20,17 @@ function icon(key,size=18,fill=false){
 document.querySelectorAll('[data-icon]').forEach(b=>b.insertAdjacentHTML('afterbegin',icon(b.dataset.icon)));
 $('#magnify').innerHTML=icon('search',20);
 const modal=$('#modal'), key='seedscout.v1';
-let profile={...defaults}, saved=new Set(), progress=new Set(), tab='Discover', timer;
+let profile={...defaults}, saved=new Set(), progress=new Set(), tab='Discover', timer, planRecords={};
 const warn=()=>$('#warning').textContent='Browser storage unavailable. Changes will only last until this page closes.';
 try{
   const data=JSON.parse(localStorage.getItem(key)||'{}');
   for(const [k,values] of Object.entries(fields)) if(values.includes(data?.profile?.[k])) profile[k]=data.profile[k];
   saved=new Set(programs.filter(p=>data?.saved?.includes(p.id)).map(p=>p.id));
+  planRecords=cleanPlanState(data?.planRecords,programs.map(p=>p.id));
   progress=new Set(Array.isArray(data?.progress)?data.progress:[]);
 }catch{warn()}
 function persist(){
-  try{localStorage.setItem(key,JSON.stringify({profile,saved:[...saved],progress:[...progress]}))}catch{warn()}
+  try{localStorage.setItem(key,JSON.stringify({profile,saved:[...saved],progress:[...progress],planRecords}))}catch{warn()}
 }
 function notice(msg){
   $('#toast').textContent=msg;
@@ -56,7 +57,14 @@ function reset(){
 }
 function switchTab(t){
   tab=t;
+  const heading={Discover:['Find startup funding','See which programs fit your venture and what to do next.'],Saved:['Saved programs','Compare your picks or open Plan to track each application.'],Deadlines:['Upcoming deadlines','Browse programs with confirmed dates across the catalog.']}[t];
+  if(heading){$('#discoverHero h1').textContent=heading[0];$('#discoverHero p').textContent=heading[1]}
+  document.title='SeedScout · '+(t==='Workflow'?'Shortlist':t);
+  window.scrollTo(0,0);
+  $('#workflowView').hidden=t!=='Workflow';$('#planView').hidden=t!=='Plan';$('#discoverHero').hidden=['Workflow','Plan'].includes(t);$('#discoverLayout').hidden=['Workflow','Plan'].includes(t);
   document.querySelectorAll('nav button').forEach(b=>b.dataset.tab===t?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+  if(t==='Workflow'){if(typeof updateWorkflowProfile==='function')updateWorkflowProfile();return}
+  if(t==='Plan'){render();return}
   reset();
 }
 function saveButton(p){
@@ -84,8 +92,10 @@ function card(r){
     <button class="more" data-detail="${p.id}">View details</button></div></article>`;
 }
 function render(){
-  const focus=document.activeElement?.dataset?.filter;
   $('#count').textContent=saved.size;
+  if(tab==='Plan'){if(typeof renderPlan==='function')renderPlan();return}
+  if(tab==='Workflow'){if(typeof updateWorkflowProfile==='function')updateWorkflowProfile();return}
+  const focus=document.activeElement?.dataset?.filter;
   $('#edit').innerHTML=icon('school')+'<b>'+profile.school+'</b><i></i><span class="degree">'+profile.degree+'</span><i></i>'+profile.team+'<i></i>'+profile.stage+'<span class="edit">'+icon('pen',15)+' Edit</span>';
   const q=$('#query').value.trim().toLowerCase();
   const candidates=programs.map(p=>({p,...assess(p,profile)})).filter(r=>{
@@ -110,7 +120,7 @@ function render(){
   const n=items.length;
   $('#total').textContent=n+' '+(tab==='Discover'?(n===1?'opportunity':'opportunities'):(tab==='Saved'?'saved program':'upcoming deadline')+(n===1?'':'s'));
   const needSave=tab==='Saved'&&!saved.size;
-  $('#cards').innerHTML=items.map(card).join('')||`<div class="empty"><h3>${needSave?'Build your shortlist':'No matching programs'}</h3><p>${needSave?'Select the bookmark on any program to save it here.':'Try another search or view the full catalog.'}</p><button class="secondary" id="all">Explore all programs</button></div>`;
+  $('#cards').innerHTML=items.map(card).join('')||`<div class="empty"><h3>${needSave?'Save your first program':'No matching programs'}</h3><p>${needSave?'Select the bookmark on any program to save it here.':'Try another search or view the full catalog.'}</p><button class="secondary" id="all">Explore all programs</button></div>`;
   if($('#all'))$('#all').onclick=()=>switchTab('Discover');
 }
 function dialog(title,html){
@@ -129,11 +139,12 @@ function edit(){
     e.preventDefault();
     const next=Object.fromEntries(new FormData(e.target));
     const changed=Object.keys(fields).some(k=>profile[k]!==next[k]);
-    if(changed)progress.clear();
+    if(changed&&(progress.size||Object.values(planRecords).some(r=>r.checked))&&!confirm('Changing your profile clears your checklist and source checks. Continue?'))return;
+    if(changed){progress.clear(); for(const r of Object.values(planRecords))r.checked=null;}
     profile=next;persist();modal.close();reset();
     notice(changed?'Updated matches · Recheck program requirements':'Profile saved');
   };
-  $('#profileForm').insertAdjacentHTML('beforeend','<p>Changing the profile clears previous checklist answers.</p>');
+  $('#profileForm').insertAdjacentHTML('beforeend','<p>Changing your profile resets checklist and source checks.</p>');
 }
 function details(id){
   const p=programs.find(a=>a.id===id);
@@ -147,21 +158,21 @@ function details(id){
     ${p.more?link(p.more,'Additional rules'):''}
     <div class="actions">${link(p.url,'Official program page','primary')}${p.apply?link(p.apply,'Application','secondary'):''}
     ${p.deadline&&!p.inferredYear&&r.rank!==5?'<button class="secondary" id="ics">Add deadline to calendar</button>':''}</div>
-    <p>Reviewed ${date(reviewed)} · Confirm timing and terms with ${p.org}. Checklists are personal notes.</p>`);
+    <p>Reviewed ${date(p.reviewed||reviewed)}</p>`);
   if($('#ics'))$('#ics').onclick=()=>{
     const url=URL.createObjectURL(new Blob([calendar(p)],{type:'text/calendar;charset=utf-8'}));
     const a=document.createElement('a');a.href=url;a.download=p.id+'.ics';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
   };
 }
 function help(){
-  dialog('How matching works',`<p>SeedScout covers selected Duke programs and opportunities available across campuses. Edit your profile to test a different scenario.</p>
+  dialog('How matching works',`<p>SeedScout covers selected Duke programs and opportunities available across campuses. Edit your profile to see which programs match. Use Shortlist to narrow the options and Plan to record your progress.</p>
     <h3>Search by need</h3><p>Try “prototype materials” or “community project”. Best match favors names, exact phrases and shared words, including checklist items. Word matches can include exclusions. Review each program’s rules.</p><h3>How to read the labels</h3><p>Likely fit means the basic profile looks compatible. Check fit means a program has extra conditions. Missing criteria flags a campus or team mismatch. Coming soon and Past cycle refer to published dates.</p>
     <p>Deadlines lists dated opportunities across the catalog, even if your team needs changes. Calendar events are all-day markers. Confirm the exact cutoff on the official page.</p>
-    <h3>Official sources</h3><p>We manually reviewed the providers’ pages on ${date(reviewed)}. This catalog does not update automatically. Open any program for its source, suggested next step and checklist.</p>
-    <p>Prize pools cover multiple awards. Program fit cannot establish eligibility, work authorization or a funding guarantee.</p>
-    <h3>Local data</h3><p>This prototype stores your profile, bookmarks and checklists in this browser. No account is required.</p>
+    <h3>Official sources</h3><p>Each program shows when its source was last reviewed. The catalog is updated manually. Open any program for its source, suggested next step and checklist.</p>
+    <p>A prize pool is shared across awards. Providers decide final eligibility.</p>
+    <h3>Local data</h3><p>SeedScout stores your profile, bookmarks, checklists and manual plan statuses in this browser. No account is required.</p>
     <button class="secondary" id="clear">Clear local data</button>`);
-  $('#clear').onclick=()=>{if(confirm('Reset the profile and remove saved programs and checklist answers?')){profile={...defaults};progress.clear();saved.clear();persist();modal.close();switchTab('Discover')}};
+  $('#clear').onclick=()=>{if(confirm('Reset your profile and delete all saved programs, plan statuses and checklist answers?')){profile={...defaults};progress.clear();saved.clear();planRecords={};persist();modal.close();switchTab('Discover')}};
 }
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');
@@ -170,13 +181,16 @@ document.addEventListener('click',e=>{
   if(t)switchTab(t);
   if(detail)details(detail);
   if(save){
-    if(saved.has(save))saved.delete(save);else saved.add(save);
+    if(saved.has(save)){
+      const record=planRecords[save];
+      if(record&&(record.checked||record.stage!=='Researching')&&!confirm('Remove this program from your plan and delete its application status and source review?'))return;
+      saved.delete(save);delete planRecords[save]}else saved.add(save);
     persist();render();
     if(modal.open) {
       b.outerHTML=saveButton(programs.find(p=>p.id===save));
       modal.querySelector('.save').focus({preventScroll:true});
     }else{
-      notice(saved.has(save)?'Saved to your shortlist':'Removed from saved');
+      notice(saved.has(save)?'Saved to your plan':'Removed from saved');
       $('[data-save="'+save+'"]')?.focus({preventScroll:true});
     }
   }
@@ -198,8 +212,8 @@ $('#hideBlocked').onchange=render;
 $('#sort').onchange=render;
 $('#help').onclick=help;
 $('#sources').onclick=()=>dialog('Official sources',
-  '<p>Reviewed '+date(reviewed)+'. Each link opens the provider’s own page. Dates and terms can change.</p>'+
-  programs.map(p=>'<p><a class="link" href="'+p.url+'" target="_blank" rel="noopener noreferrer">'+p.name+' '+icon('external',15)+'</a></p>').join(''));
+  '<p>Open a provider’s page to see its current terms. Dates show our last review.</p>'+
+  programs.map(p=>'<p><a class="link" href="'+p.url+'" target="_blank" rel="noopener noreferrer">'+p.name+' '+icon('external',15)+'</a> · '+date(p.reviewed||reviewed)+'</p>').join(''));
 $('#edit').onclick=edit;
 const compact=matchMedia('(max-width:960px)');
 function toggle(hide){

@@ -1,22 +1,45 @@
 # SeedScout
 
-[Open the private funding finder](https://seedscout-campus-ank22.lushoats4.chatgpt.site)
+Find student funding that fits a team’s school, stage and size. Check who receives the award, confirm deadlines with the provider and save a shortlist.
 
-Explore student funding by team size, university, degree and venture stage. Each program includes the source, the award recipient or pool, key requirements and a next step.
+[Private demo](https://seedscout-campus-ank22.lushoats4.chatgpt.site) · [Product requirements](web/SeedScout-PRD.md) · [Test results](web/replay.json) · [Changelog](CHANGELOG.md)
 
-## Run and test
+## Try a decision
 
-Open `dist/index.html` or serve the static files with `python3 -m http.server 8000 --directory dist` and visit http://localhost:8000. Run `node --test` with Node 22 or newer. No installs, accounts, trackers, API keys or paid services are needed to run locally.
+Ask **Find grants of at least $5,000 for a solo Duke graduate founder**. A prize pool or an advertised ceiling cannot satisfy the minimum. Review the prerequisites on the result, then try adding a second student.
 
-## Product behavior
+## How it works
 
-- Search names, providers, descriptions, award text, checklists and next steps. Results favor phrase and distinct word matches. Search terms determine relevance, while the profile determines fit. Results may include funding with unmet criteria.
-- The optional filter for hiding blocked and expired programs leaves other programs visible for further review. No fit label guarantees admission or work authorization.
-- Saved programs, checklist answers and profile choices stay in this browser. Changing profile clears checklist answers. How it works includes a local reset.
-- The deadlines view and calendar export exclude inferred years. Calendar events are all-day markers. Check the provider for exact times.
+```mermaid
+flowchart TD
+    A[Founder profile and question] --> B[Program rules and amount filter]
+    C[15 program records] --> B
+    B --> D[Ranked matches with conditions]
+    D --> E[Saved plan in browser]
+    D --> F[Optional Duke draft with evidence checks]
+    G[Approved provider pages] --> H[Separate live excerpts]
+    D --> H
+```
 
-## Maintenance
+By default, chat uses browser-side retrieval. The server checks approved pages by source ID. A separate, optional Duke session sends the selected question and matching records for a draft. A source ID and exact excerpt establish traceability. A reviewer still needs to evaluate the claim.
 
-Edit the trusted records in `dist/catalog.js`. Verify the source, campus and team requirements, award unit, deadlines and cutoff zone. Preserve uncertain dates as unconfirmed and update the review date only after checking all records. Never insert untrusted markup into the catalog. The site is a separate static deployment of dist.
+## Evidence
 
-Use the synthetic queries under fixtures for debugging. These are examples, not evidence of user adoption. The blank study sheet under docs is optional for consented user testing.
+76 automated tests passed. The current chat implementation passed 12 of 12 targeted regression cases, compared with 7 of 12 in [the previous release](web/baseline11.json). These are known development cases. They measure which results appeared and how follow-ups were handled. They do not establish live model quality.
+
+## Run locally
+
+Use Node.js 24 from the repository root.
+
+```sh
+npm test
+npm run build
+node scripts/validate-artifact.mjs
+npm run dev
+```
+
+The offline checks and build require no packages or credentials. The local preview is for browsing and local chat. Authenticated Duke requests require the private hosted environment, its session secret and a permitted user key without a billing fund. No live inference is part of CI. The local kit under web/ is a separate downloadable edition. See the [n8n workflow](web/SeedScout-n8n-workflow.json) and [earlier evaluation evidence](web/SeedScout-eval-evidence.json) for the local agent experiment.
+
+## Release history
+
+This repository tracks the source for private deployment 12. The hosted app and GitHub have separate histories. The hosting identifier in this copy is a local placeholder. See [development notes](docs/development.md) and [release process](docs/releases.md).

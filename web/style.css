@@ -100,3 +100,95 @@ dialog .check{align-items:flex-start;font-size:15px}
 @media(max-width:400px){nav svg{display:none}#filters:not([hidden]){grid-template-columns:1fr}.heading button svg{display:none}.tags .kind{display:none}.profile .degree,.profile .degree+i{display:none}}
 .hideBlocked{display:flex;gap:9px;align-items:center;color:var(--muted);font-size:14px;margin:14px 0;cursor:pointer}
 .matched{font-size:14px;color:#17664d;margin:9px 0 0;overflow-wrap:anywhere}
+/* Workflow surface retains SeedScout's established green and ivory theme. */
+[hidden]{display:none!important}
+#workflowView{padding:34px 0 24px}
+.wfhead{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-bottom:26px}
+.wfhead h1{font-size:clamp(28px,4vw,40px);line-height:1.15;letter-spacing:-1.1px;margin:0 0 10px}
+.wfhead p,.wfhead small,.wfmode{color:var(--muted)}
+.wfhead p{margin:0;max-width:680px}
+.wfstatus{text-align:right;min-width:160px}
+.wfstatus span{display:inline-block;background:var(--pale);color:var(--green);font-weight:700;border-radius:20px;padding:7px 14px}
+.wfstatus small{display:block;margin-top:8px;font-size:13px}
+.wfgrid{display:grid;grid-template-columns:minmax(240px,310px) minmax(0,1fr);gap:24px;align-items:start}
+.wfconfig,.wftrace article,.wfresult,.wfempty,.wfeval,.wfexcluded{border:1px solid var(--line);border-radius:14px;background:white;padding:22px}
+.wfconfig h2,.wfsummary h2,.wfempty h2,.wfeval h2{font-size:21px;letter-spacing:-.35px;margin:0 0 12px}
+.wfconfig h3{font-size:17px;border-top:1px solid var(--line);padding-top:20px;margin-top:24px}
+.wfconfig p{font-size:15px;margin:10px 0;color:var(--muted)}
+.wfconfig .formfield{margin-top:20px}
+.wfbuttons{display:grid;gap:8px}
+.wfbuttons button{width:100%}
+.wfbuttons button:disabled{opacity:.55;cursor:wait}
+.wfdownloads{display:grid;gap:10px;align-items:start}
+.wfdownloads a,.wfeval>a{justify-content:flex-start;color:var(--green);font-weight:600;font-size:15px;text-decoration:underline;text-underline-offset:4px}
+.wftrace{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:18px}
+.wftrace article{padding:16px;min-height:116px}
+.wftrace strong{color:var(--green);font-size:16px}
+.wftrace p{margin:8px 0;font-size:14px}
+.wftrace small{color:var(--muted);font-size:13px;overflow-wrap:anywhere}
+.wfempty{min-height:155px;display:flex;flex-direction:column;justify-content:center}
+.wfempty p{margin:0;color:var(--muted)}
+.wfsummary{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 0}
+.wfsummary small{color:var(--green);font-weight:700}
+.wfsummary h2{margin:5px 0 0}
+.wfresult{margin-bottom:12px}
+.wfresult h3{margin:4px 0;font-size:19px}
+.wfresult small{color:var(--muted)}
+.wfresult h4{font-size:14px;font-weight:700;margin:14px 0 4px}
+.wfresult ol{padding-left:22px;margin:5px 0}
+.wfaward{font-weight:700;color:var(--green)}
+.wfexcluded{margin-top:14px;padding:16px 20px}
+.wfexcluded summary{cursor:pointer;font-weight:700}
+.wfexcluded>div{border-top:1px solid var(--line);padding:12px 0}
+.wfexcluded>div:first-of-type{margin-top:12px}
+.wfexcluded p{font-size:14px;margin:4px 0;color:var(--muted)}
+.wfeval{margin-top:28px}
+.wfmetrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.wfmetrics>div{border-radius:10px;background:#f1f7f2;padding:16px}
+.wfmetrics strong{display:block;font-size:28px;color:var(--green)}
+.wfmetrics span{font-size:14px;color:var(--muted)}
+.wfeval p{color:var(--muted)}
+@media(max-width:790px){.wfgrid{grid-template-columns:1fr}.wfstatus{text-align:left}.wfhead{align-items:flex-start;flex-direction:column}.wftrace{grid-template-columns:1fr}.wfmetrics{grid-template-columns:1fr}.wfsummary{align-items:flex-start;flex-direction:column}}
+/* Application plan */
+#planView{padding:34px 0 24px}
+#planSummary{margin-bottom:22px}
+#planCards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+#planCards .wfempty{grid-column:1/-1}
+.plancard{margin:0;min-width:0}
+.plancard .tags{margin-top:14px}
+.plandetail{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;border-top:1px solid var(--line);padding-top:14px}
+.planlabel,.plandetail .formfield{font-size:14px;font-weight:650;margin:0 0 8px}
+.plandetail .formfield select{font-size:15px;margin-top:8px}
+.planmeta{font-size:13px;color:var(--muted);margin:10px 0 0;line-height:1.5}
+.plandetail progress{display:block;width:100%;height:11px;accent-color:var(--green);margin-bottom:10px}
+.plandetail .link{font-size:14px}
+.plancheck{display:flex;gap:8px;align-items:flex-start;font-size:14px;margin-top:14px;cursor:pointer;line-height:1.45}
+.plancheck input{margin-top:3px}
+.plannext{background:#f1f7f2;border-radius:10px;padding:15px;margin-top:17px;line-height:1.5}
+.plannext p{font-size:15px;margin:5px 0}
+.plannext .actions{margin-top:12px}
+#planExport:disabled{opacity:.45;cursor:not-allowed}
+.wfsummaryactions{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:960px){#planCards{grid-template-columns:1fr}}
+@media(max-width:690px){.plandetail{grid-template-columns:1fr}.wfhead h1{max-width:none}.planhead{width:100%}nav button{font-size:13px;gap:3px}nav svg{display:none}}
+
+main.wrap{padding-bottom:50px}
+.wfconfig,.wfmain,.wfsummary,.wfresult,.wfresult .row>div,.plancard,.plancard .title{min-width:0;overflow-wrap:anywhere}
+.wfsummary,.wfresult .row{flex-wrap:wrap}
+.wfconfig select{max-width:100%}
+#workflowRunStatus:empty{display:none}
+@media(max-width:620px){.bar nav{gap:3px}.bar nav button{padding-inline:1px;min-height:42px}.profile{flex-wrap:wrap}.wfsummaryactions{flex-wrap:wrap}}
+@media(max-width:400px){.bar nav button{font-size:12px}.bar .q-launch .quiet svg{display:none}.bar nav{gap:2px}.bar .q-launch .quiet{padding:4px 1px}.bar nav #count{min-width:14px;padding:0 2px}}
+@media(max-width:355px){.bar nav button{font-size:11px}.bar .brand{font-size:19px}.bar .brand svg{width:19px}.bar #ask-chat{font-size:12px;padding:8px}.bar nav #count{display:none}}
+
+@media(max-width:480px){
+  .tools{flex-wrap:wrap}
+  .tools .search{flex:1 0 100%}
+  .tools .sort{width:100%}
+  .sort select{max-width:none;width:100%}
+  .profile .edit{border:none;padding-left:0}
+}
+@media(max-width:355px){
+  .bar #help{font-size:0;gap:0;width:32px;height:36px}
+  .bar .q-launch #help svg{display:block}
+}

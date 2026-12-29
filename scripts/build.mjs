@@ -1,0 +1,15 @@
+import './replay.mjs';
+import {readFile,writeFile,cp,mkdir,rm} from 'node:fs/promises';
+const read=p=>readFile(p,'utf8');
+const manifest=JSON.parse(await read('.openai/hosting.json'));
+if(manifest.static||!manifest.project_id)throw Error('Missing worker manifest');
+await rm('dist',{recursive:true,force:true});
+await mkdir('dist/server',{recursive:true});
+await cp('web','dist/client',{recursive:true});
+await cp('.openai/hosting.json','dist/.openai/hosting.json');
+const api=(await read('worker/live.mjs')).replace(/^import .*?;\n/,'');
+const homeHTML=await read("web/index.html");
+const {library}=await import('../worker/library.mjs');
+const pilot=(await read('worker/duke.mjs')).replace('export async function dukeGateway','async function dukeGateway');
+const entry=(await read('worker/index.mjs')).replace(/^import .*?;\n/gm,'').replace('/*ROOT*/null',()=>JSON.stringify(homeHTML));
+await writeFile('dist/server/index.js',[await read('web/sources.mjs'),api,'const library='+JSON.stringify(library)+';',pilot,entry].join('\n').replaceAll('export const sources','const sources').replaceAll('export function extract','function extract').replaceAll('export async function lookup','async function lookup'));

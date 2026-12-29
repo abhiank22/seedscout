@@ -1,5 +1,6 @@
 'use strict';
 const reviewed = '2026-12-24';
+const catalogRevision = '2026-12-26-v3.1';
 const duke = 'https://entrepreneurship.duke.edu/';
 const programs = [
   {
@@ -14,9 +15,9 @@ const programs = [
   {
     id:'colab', campus:true, mark:'Co', color:'#166750',org:'Duke Innovation Co-Lab',
     name:'Innovation Co-Lab Grants', type:'Grant', award:'A few hundred', unit:'USD per project, typical',
-    inferredYear:true,opens:'2027-01-06',deadline:'2027-02-19',zone:'America/New_York',url:'https://colab.duke.edu/grants/',
+    inferredYear:true,timing:'January 6 to February 19, year unconfirmed',zone:'America/New_York',url:'https://colab.duke.edu/grants/',
     why:'Individuals and teams can seek money for early builds, including short-term software costs.',
-    about:'Duke lists a spring window of January 6 to February 19. The year is inferred from the winter closure notice. Verify the dates before applying. Marketing, travel and stipends are outside the program.',
+    about:'Duke lists a spring window of January 6 to February 19. The page does not specify the year for that window. Confirm the current cycle before applying. Marketing, travel and stipends are outside the program.',
     checks:['I am starting a hands-on project that uses Co-Lab expertise.','I have a budget for materials, prototyping or short-term software.'],
     next:'Prepare a brief timeline, technical goal and itemized budget for the spring cycle.'
   },
@@ -111,6 +112,35 @@ const programs = [
     about:'The listed cycle has ended. The published terms included 40 hours per week for 12 months, reporting, US payment requirements and prorated repayment for stopping early.',
     checks:['I am graduating in the applicable cycle.','I have checked the full-time commitment and payment conditions.'],
     next:'Ask Duke I&E for the next call before preparing a deck.'
+  },
+  {
+    id:'mitcep', reviewed:'2026-12-26', mark:'CE', color:'#50743c',org:'MIT Climate & Energy Prize',
+    name:'MIT Climate & Energy Prize',type:'Competition',award:'$100K+',unit:'total prize pool',min:2,
+    deadline:'2027-01-04',zone:'America/New_York',time:'Confirm cutoff',url:'https://cep.mit.edu/eligibility',
+    more:'https://cep.mit.edu/',apply:'https://cep.mit.edu/apply',reviewRequired:true,
+    why:'New climate and energy ventures with at least two members and at least half qualifying students or postdoctoral fellows.',
+    about:'The 2026–27 regular application deadline is January 4. Read the detailed student enrollment, ownership and capital limits. Incorporation is not required to apply, but a legal entity is required to receive an award.',
+    checks:['We have at least two members and at least half the founding team meets the student or postdoctoral eligibility rules.','Our new venture addresses a climate or energy challenge and has raised less than $100,000 in dilutive funding; we meet the detailed capital and ownership rules.','We have reviewed the award entity requirement, competition dates and any travel costs.'],
+    next:'Review the 2026–27 rules, confirm the cutoff with organizers and prepare the application before January 4.'
+  },
+  {
+    id:'efest', reviewed:'2026-12-26', mark:'eF', color:'#314a88',org:'University of St. Thomas · e-Fest',
+    name:'e-Fest Undergraduate Entrepreneurship Competition',type:'Competition',award:'$250K',unit:'total prize pool',min:2,
+    deadline:'2027-01-31',zone:'America/Los_Angeles',time:'11:59 PM PT',url:'https://efest.biz/compete/rules',
+    apply:'https://efest.biz/submit',reviewRequired:true,undergraduateOnly:true,
+    why:'Teams of two to five qualifying undergraduate students with an official faculty or staff advisor.',
+    about:'Eligible undergraduates must be enrolled in spring 2027 or have graduated no earlier than fall 2026. Direct-to-masters students without an undergraduate degree may qualify. Finalists compete in Minneapolis; verify school geography, advisor and travel terms.',
+    checks:['All 2–5 team members meet undergraduate, recent-graduate or direct-to-masters eligibility.','A faculty or staff advisor can validate the entry and travel if we reach the finals.','Our venture meets the new-venture and repeat-participation rules; we can prepare a pitch video and PDF deck.'],
+    next:'Read the rules and confirm team eligibility; prepare the pitch video and slide deck.'
+  },
+  {
+    id:'melissa', reviewed:'2026-12-26', campus:true,mark:'D',color:'#1641a1',org:'Duke Innovation & Entrepreneurship',
+    name:'Melissa & Doug Entrepreneurs',type:'Program',award:'$5,000',unit:'conditional venture expense funding',
+    timing:'Confirm next intake',url:duke+'melissa-doug/',reviewRequired:true,tractionRequired:true,
+    why:'Current Duke founders with a company, customers and traction seeking structured growth and mentoring.',
+    about:'Year-long non-credit program. Funding depends on progress against program goals; potential follow-on funding is separate and conditional. A current application deadline has not been verified.',
+    checks:['I am a current Duke student and have a company with customers and traction.','I can commit to the year-long program alongside coursework.','I have confirmed the next intake and milestone-based funding terms.'],
+    next:'Contact Duke I&E about the next intake and prepare a concise update on customer evidence and growth milestones.'
   }
 ];
-if (typeof module !== 'undefined') module.exports={programs,reviewed};
+if (typeof module !== 'undefined') module.exports={programs,reviewed,catalogRevision};

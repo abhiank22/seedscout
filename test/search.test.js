@@ -1,8 +1,8 @@
 const test=require('node:test');
 const assert=require('node:assert/strict');
-const {rankPrograms}=require('../dist/search');
-const {programs}=require('../dist/catalog');
-const {assess,defaults}=require('../dist/match');
+const {rankPrograms}=require('../web/search');
+const {programs}=require('../web/catalog');
+const {assess,defaults}=require('../web/match');
 const examples=require('../fixtures/queries');
 const rows=programs.map(p=>({p,...assess(p,defaults,new Date('2026-12-24T18:00Z'))}));
 test('all named programs are first for their own lookup',()=>{
