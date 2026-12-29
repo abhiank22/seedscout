@@ -132,7 +132,7 @@ function respond(q,s,now=new Date()){
 // Explicit requests constrain the available follow-up. Leave mixed questions open.
 function allowedFocus(question){
  const options=[
-  ['timing',/\b(?:when|deadline[s]?|closing|closes?|due|cutoffs?|dates?|application window|open(?:s|ing)?)\b/i],
+  ['timing',/\b(?:last (?:day|date)|too late|time left|when|deadline[s]?|closing|closes?|due|cutoffs?|dates?|application window|open(?:s|ing)?)\b/i],
   ['eligibility',/\b(?:eligib\w*|qualif\w*|restrictions?|requirements?|criteria|who (?:can|may)|(?<!how )can (?:i|we|a .+?) apply)\b/i],
   ['preparation',/\b(?:prepare|checklist|documents?|materials?|steps?|how (?:do|can|should) (?:i|we) apply)\b/i]
  ];
@@ -140,7 +140,12 @@ function allowedFocus(question){
  return matches.length===1?matches:options.map(([k])=>k);
 }
 async function coach(model,signal,progress,cards,question){
- const menu=cards.filter(x=>x.canSave&&x.id!=='emergent');
+ // Use the last explicit program in a separate question only if it is unambiguous.
+ const tail=question.toLowerCase().trim().replace(/[?!.]+$/,'').split(/[?!.;]\s+|,\s*(?=but |for )/).at(-1);
+ const named=cards.filter(c=>aliases[c.id]?.test(tail));
+ const candidates=named.length===1?named:cards;
+ const menu=candidates.filter(x=>x.canSave&&x.id!=='emergent');
+ if(!menu.length)return null;
  const schema={type:'object',properties:{id:{type:'string',enum:menu.map(c=>c.id)},focus:{type:'string',enum:allowedFocus(question)}},required:['id','focus'],additionalProperties:false};
  let session;
  try{

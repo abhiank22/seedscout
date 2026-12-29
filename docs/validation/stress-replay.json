@@ -1,0 +1,88 @@
+[
+  {
+    "q": "Compare Hult and Pioneer. For Hult, what is the last day to enter?",
+    "target": "hult",
+    "criterion": "timing",
+    "ids": [
+      "hult",
+      "pioneer"
+    ],
+    "ms": 3498,
+    "raw": {
+      "id": "hult",
+      "focus": "timing"
+    },
+    "output": "Hult Prize — Confirm the current cycle and cutoff directly with the provider.",
+    "error": null,
+    "pass": true,
+    "stage": "stress",
+    "focusOptions": [
+      "timing"
+    ]
+  },
+  {
+    "q": "Compare Co-Lab and Pioneer. Would our team qualify for Pioneer?",
+    "target": "pioneer",
+    "criterion": "eligibility",
+    "ids": [
+      "colab",
+      "pioneer"
+    ],
+    "ms": 2991,
+    "raw": {
+      "id": "pioneer",
+      "focus": "eligibility"
+    },
+    "output": "E-Team Program · Pioneer — Check the provider’s eligibility rules against your team and student status.",
+    "error": null,
+    "pass": true,
+    "stage": "stress",
+    "focusOptions": [
+      "eligibility"
+    ]
+  },
+  {
+    "q": "Compare Medici and Awesome. What should I bring to my Medici pitch?",
+    "target": "medici",
+    "criterion": "preparation",
+    "ids": [
+      "medici",
+      "awesome"
+    ],
+    "ms": 3198,
+    "raw": {
+      "id": "medici",
+      "focus": "preparation"
+    },
+    "output": "Medici Project — Describe what you are building outside class and the experiment a small stipend would support.",
+    "error": null,
+    "pass": true,
+    "stage": "stress",
+    "focusOptions": [
+      "timing",
+      "eligibility",
+      "preparation"
+    ]
+  },
+  {
+    "q": "Compare Rice and Hult. Is it too late to enter Hult?",
+    "target": "hult",
+    "criterion": "timing",
+    "ids": [
+      "rice",
+      "hult"
+    ],
+    "ms": 2553,
+    "raw": {
+      "id": "hult",
+      "focus": "timing"
+    },
+    "output": "Hult Prize — Confirm the current cycle and cutoff directly with the provider.",
+    "error": null,
+    "pass": true,
+    "stage": "stress",
+    "focusOptions": [
+      "timing"
+    ]
+  }
+]

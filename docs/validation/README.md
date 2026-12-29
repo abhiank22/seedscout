@@ -11,6 +11,10 @@ Fixed written magnitudes such as $2 million in minimum award filters. Explicit t
 
 The earlier version read $2 million as $2. The revised parser found no matching individual award for this request. Run `node scripts/challenge.mjs` to inspect all mismatches. Add `. --strict` to require exact matches. The original 12 regression cases in web/replay.json are a different set.
 
+## Follow-up correction in deployment 14
+
+The table above records deployment 13. In two comparisons the coach missed a request for a specific program’s deadline. The revised coach constrains the program if the final question names exactly one of the compared options. It also recognizes “last day” and “too late” as timing questions. The [same four comparisons](stress-replay.json) scored 4/4 after the fix. These examples guided the change and cannot estimate accuracy on new questions.
+
 ## Method and limits
 
 The questions and expectations were authored for this project before running each batch. The first batches guided tuning. No outside human review was performed. The local coach must select both the expected program and follow-up category for a two-student Duke graduate team. Explicit questions can restrict the schema to one category. The six fresh single-program cases each had only one valid choice. The final four comparison prompts test selection across programs.

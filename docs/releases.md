@@ -1,6 +1,6 @@
 # Release process
 
-The source snapshot corresponds to deployment 13, commit `1d579ecd4fe1100f09c6c19878eca47b3932fa33`. Keep deployment credentials and private hosting identifiers outside GitHub. Preserve the local placeholder in the hosting manifest.
+The source snapshot corresponds to deployment 14, commit `5798c8c02bae8a5627bc345d085007db83355226`. Keep deployment credentials and private hosting identifiers outside GitHub. Preserve the local placeholder in the hosting manifest.
 
 1. Start from the latest main branch. Import the reviewed source changes and generated evaluation reports, excluding runtime state and keys.
 2. Update VERSION and CHANGELOG.md. Run the checks from README.md. Review the diff for unintended data or dependencies.

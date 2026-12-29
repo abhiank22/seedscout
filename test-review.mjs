@@ -109,3 +109,20 @@ test('a date, eligibility or checklist question constrains the local coach witho
  assert.equal(chat.allowedFocus('Send eligibility criteria and deadlines').length,3);
  assert.equal(chat.allowedFocus('Tell me more').length,3);
 });
+test('comparison requests keep the named follow-up and deadline together',async()=>{
+ for(const [q,id] of [['Compare Hult and Pioneer. For Hult, what is the last day to enter?', 'hult'],['Compare Rice and Hult. Is it too late to enter Hult?', 'hult'],['Compare Co-Lab and Pioneer. What is the deadline for Pioneer?', 'pioneer']]){
+  const cards=chat.respond(q,chat.init({...match.defaults,team:'2 students'}),new Date('2026-12-28T17:00:00Z')).cards;
+  assert.equal(cards.length,2);
+  const model={create:async()=>({prompt:async(_,opts)=>{
+   const properties=opts.responseConstraint.properties;
+   assert.deepEqual(properties.id.enum,[id]);
+   assert.deepEqual(properties.focus.enum,['timing']);
+   return JSON.stringify({id,focus:'timing'});
+  },destroy(){}})};
+  assert.match(await chat.coach(model,null,()=>{},cards,q),/cutoff/);
+ }
+});
+test('a named unavailable option cannot silently switch to a different program',async()=>{
+ const cards=[{id:'rice',canSave:true},{id:'hult',canSave:false}];
+ assert.equal(await chat.coach({},null,()=>{},cards,'Compare Rice and Hult. What about Hult?'),null);
+});

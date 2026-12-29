@@ -1,5 +1,9 @@
 # Changelog
 
+## v14.0.0 · December 28, 2026
+
+Fixed the local coach switching programs after a comparison and missing deadline questions phrased as “last day” or “too late.” Added regression tests for explicit follow-ups and unavailable options. The four comparison prompts went from 2/4 to 4/4 on replay. This is a regression result after tuning. Source snapshot of private deployment 14 at `5798c8c02bae8a5627bc345d085007db83355226`.
+
 ## v13.0.0 · December 28, 2026
 
 Fixed written magnitudes such as $2 million in minimum award filters. Explicit timing, eligibility and preparation requests now constrain the local coach. Added a single-request Duke test, exportable drafts with supporting excerpts and checks for amounts, qualifiers and private identifiers.
