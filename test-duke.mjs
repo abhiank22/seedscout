@@ -118,3 +118,24 @@ test('a private identifier or credential label does not reach Duke',async()=>{
  }
  assert.equal(sent,0);
 });
+
+test('Duke connection accepts single quoted and bearer values without echoing the key',async()=>{
+ const token=key+'~+/==';
+ for(const entry of [token,'Bearer '+token,' "'+token+'" ',"'"+token+"'"]){
+  let calls=0;
+  const r=await dukeGateway(req('connect',{...auth,key:entry}),env,library,(url,init)=>{
+   calls++;assert.equal(init.headers.Authorization,'Bearer '+token);return models();
+  });
+  assert.equal(r.status,200);assert.equal(calls,1);assert.ok(!(await r.text()).includes(token));
+ }
+});
+test('dashboard records, incomplete keys, extra headers and absent consent never reach Duke',async()=>{
+ let calls=0;
+ for(const [entry,error] of [['a'.repeat(64),'record'],[key+'...','record'],[key+'…','record'],
+   ['sk-short','key'],[key+' abc','key'],[key+'\r\nX: value','key'],[key+'a'.repeat(1024),'key'],
+   [key+'=abc','key'],['"'+key,'key'],[key,'confirmation']]){
+  const r=await dukeGateway(req('connect',{key:entry,unfunded:error!=='confirmation'}),env,library,()=>calls++);
+  assert.equal(r.status,400);assert.deepEqual(await r.json(),{error});
+ }
+ assert.equal(calls,0);
+});

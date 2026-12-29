@@ -70,7 +70,7 @@ window.mountChat=cfg=>{
  const select=el('select');select.setAttribute('aria-label','Duke AI model');
  const active=el('div','duke-active');active.hidden=true;
  let session=null,connectTask,expiry;
- const errors={private:'Requires a signed-in session on the private site.',expired:'Session expired. Reconnect in Duke AI.',key:'Check your development key.',restricted:'Remove sensitive details or ask about a supported topic.',denied:'Duke denied this request. Check your key and permissions.',limit:'Duke’s rate or budget limit was reached.',model:'No supported model is available with this key.',unsupported:'The draft did not pass the source checks.',timeout:'Duke did not respond in time.'};
+ const errors={private:'Requires a signed-in session on the private site.',expired:'Session expired. Reconnect in Duke AI.',key:'The app could not read this key. Paste the full sk- key on one line without a label. No request was sent to Duke.',record:'Use the full key from the Duke creation window. Dashboard IDs and masked names cannot connect.',confirmation:'Confirm this key has no billing fund and is allowed here before connecting.',restricted:'Remove sensitive details or ask about a supported topic.',denied:'Duke denied this request. Check your key and permissions.',limit:'Duke’s rate or budget limit was reached.',model:'No supported model is available with this key.',unsupported:'The draft did not pass the source checks.',timeout:'Duke did not respond in time.'};
  async function callDuke(route,payload,signal){
    const response=await fetch('/api/duke/'+route,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),cache:'no-store',redirect:'error',referrerPolicy:'no-referrer',signal});
    const value=await response.json();

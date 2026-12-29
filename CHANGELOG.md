@@ -1,5 +1,11 @@
 # Changelog
 
+## v15.0.0 · December 28, 2026
+
+Updated Duke key handling for pasted bearer values, quotes and token punctuation. The app rejects masked values and dashboard records before contacting Duke. The billing confirmation remains mandatory.
+
+85 automated tests passed with synthetic credentials. These tests do not establish live Duke access. Private deployment 15 at `72dd5efbb84836486158717fce2eefc5b2e1d93b`.
+
 ## v14.0.0 · December 28, 2026
 
 Fixed the local coach switching programs after a comparison and missing deadline questions phrased as “last day” or “too late.” Added regression tests for explicit follow-ups and unavailable options. The four comparison prompts went from 2/4 to 4/4 on replay. This is a regression result after tuning. Source snapshot of private deployment 14 at `5798c8c02bae8a5627bc345d085007db83355226`.

@@ -73,8 +73,12 @@ export async function dukeGateway(req,env,library,send=fetch){
  const connect=url.pathname==='/api/duke/connect';
  let key,model,records,body;
  if(connect){
-  if(Object.keys(data).length!==2||data.unfunded!==true||typeof data.key!=='string'||!/^sk-[a-zA-Z0-9_.-]{16,240}$/.test(data.key))return pilotFail(400,'key');
-  key=data.key;
+  if(Object.keys(data).length!==2||data.unfunded!==true)return pilotFail(400,'confirmation');
+  if(typeof data.key!=='string'||/[\r\n]/.test(data.key))return pilotFail(400,'key');
+  // Allow a pasted bearer header value or a quoted token, never multiple fields.
+  key=data.key.trim().replace(/^Bearer +/i,'').replace(/^(["'])(.*)\1$/,'$2');
+  if(key.includes('...')||key.includes('…')||/^[a-f0-9]{64}$/i.test(key))return pilotFail(400,'record');
+  if(!/^sk-[A-Za-z0-9._~+\/-]{16,1024}={0,2}$/.test(key))return pilotFail(400,'key');
  }else{
   if(url.pathname!=='/api/duke/answer'||typeof data.session!=='string'||Object.keys(data).length!==4)return pilotFail(400,'request');
   let session;
