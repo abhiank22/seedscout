@@ -1,5 +1,9 @@
 # SeedScout v3.3 — run the local three-role workflow
 
+## Local model trial · December 29, 2026
+
+The kit includes workflow/compact-guide.md for the tested one-program Qwen3 0.6B experiment. The standard download targets Ollama 4B and needs its own verification. The graph stops before review if no candidate is selected and before planning if the reviewer defers all selections. See workflow-trial.json for observed failures and retests.
+
 ## Model review
 
 Open chat and choose **Model review**. Expand **Local checks** to inspect the saved cases. **Download results** works without connecting. The local baseline used the exact v11 checkout with the same scenario file and the date fixed to December 28, 2026.

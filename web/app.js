@@ -152,6 +152,10 @@ function details(id){
   const link=(href,title,cls='link')=>`<a class="${cls}" href="${href}" target="_blank" rel="noopener noreferrer">${title}${icon('external',16)}</a>`;
   dialog(p.name,`<div class="tags">${badge(r)}<span class="tag">${p.type}</span>${saveButton(p)}</div>${stats(r)}
     <p>${r.why}</p><p>${p.about}</p>
+    ${p.id==='medici'?'<p><strong>Location</strong> Grants are limited to teams based in North America. Confirm where your team is based with the fund.</p>':''}
+    ${p.id==='hult'?'<p><strong>Investment terms</strong> The winning startup gives up equity. Check the agreement before comparing this prize to a grant.</p>':''}
+    ${p.id==='pioneer'?'<p><strong>Before writing</strong> Read the applicant AI policy on the official guidelines page and confirm your institution’s role.</p>':''}
+    ${p.id==='efest'&&profile.team==='5+ students'?'<p><strong>Check team size</strong> Up to five people may enter. Confirm the exact number on the competition team.</p>':''}
 
     <h3>What to confirm</h3>${p.checks.map((c,i)=>`<label class="check"><input type="checkbox" data-step="${id+i}" ${progress.has(id+i)?'checked':''}>${c}</label>`).join('')}
     <h3>Next step</h3><p>${p.next}</p>
@@ -170,7 +174,7 @@ function help(){
     <p>Deadlines lists dated opportunities across the catalog, even if your team needs changes. Calendar events are all-day markers. Confirm the exact cutoff on the official page.</p>
     <h3>Official sources</h3><p>Each program shows when its source was last reviewed. The catalog is updated manually. Open any program for its source, suggested next step and checklist.</p>
     <p>A prize pool is shared across awards. Providers decide final eligibility.</p>
-    <h3>Local data</h3><p>SeedScout stores your profile, bookmarks, checklists and manual plan statuses in this browser. No account is required.</p>
+    <p><a class="link" href="project.html">Product brief and test results</a></p><h3>Local data</h3><p>SeedScout stores your profile, bookmarks, checklists and manual plan statuses in this browser. No account is required.</p>
     <button class="secondary" id="clear">Clear local data</button>`);
   $('#clear').onclick=()=>{if(confirm('Reset your profile and delete all saved programs, plan statuses and checklist answers?')){profile={...defaults};progress.clear();saved.clear();planRecords={};persist();modal.close();switchTab('Discover')}};
 }

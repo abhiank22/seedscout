@@ -21,24 +21,39 @@ const input=Object.hasOwn(incoming,'body')?incoming.body:{profile:{...defaults},
 const state=prepareWorkflow(input);return [{json:{state,hasCandidates:state.candidates.length>0,request:bodyFor('scout',state)}}];
 `,[-620,0]);
 add('Candidates available?','n8n-nodes-base.if',2.2,{conditions:{options:{caseSensitive:true,leftValue:'',typeValidation:'strict',version:2},conditions:[{id:uuid('candidate condition'),leftValue:'={{ $json.hasCandidates }}',rightValue:'',operator:{type:'boolean',operation:'true',singleValue:true}}],combinator:'and'},options:{}},[-360,0]);
+function nextGate(name,x){
+ const params=structuredClone(nodes.find(n=>n.name==='Candidates available?').parameters);
+ Object.assign(params.conditions.conditions[0],{id:uuid(name),leftValue:'={{ !!$json.request }}'});
+ add(name,'n8n-nodes-base.if',2.2,params,[x,-100]);
+}
+nextGate('Has scout picks?',420);
+nextGate('Has review picks?',1200);
+add('Return empty shortlist','n8n-nodes-base.noOp',1,{},[1450,240]);
 model('Scout agent',[-100,-100]);
 code('Validate scout and prepare reviewer',`
 const state=$('Validate profile and catalog').first().json.state;
 const next=acceptModel('scout',$input.first().json,state);
+if(!next.scout.length){
+ const empty=validateStage('reviewer',{decisions:[]},next);
+ return [{json:finishWorkflow(validateStage('planner',{plans:[]},empty),'n8n-local-model')}];
+}
 return [{json:{state:next,request:bodyFor('reviewer',next)}}];
 `,[160,-100]);
-model('Reviewer agent',[420,-100]);
+model('Reviewer agent',[680,-100]);
 code('Validate reviewer and prepare planner',`
 const state=$('Validate scout and prepare reviewer').first().json.state;
 const next=acceptModel('reviewer',$input.first().json,state);
+if(!next.decisions.some(x=>x.decision==='review')){
+ return [{json:finishWorkflow(validateStage('planner',{plans:[]},next),'n8n-local-model')}];
+}
 return [{json:{state:next,request:bodyFor('planner',next)}}];
-`,[680,-100]);
-model('Planner agent',[940,-100]);
+`,[940,-100]);
+model('Planner agent',[1460,-100]);
 code('Validate and deliver shortlist',`
 const state=$('Validate reviewer and prepare planner').first().json.state;
 const next=acceptModel('planner',$input.first().json,state);
 return [{json:finishWorkflow(next,'n8n-local-model')}];
-`,[1200,-100]);
+`,[1720,-100]);
 code('No candidates - skip model',`
 const state=$input.first().json.state;
 let next=validateStage('scout',{ids:[]},state);
@@ -49,7 +64,8 @@ return [{json:finishWorkflow(next,'n8n-no-model')}];
 for(const from of ['Manual test','Local webhook'])link(from,'Validate profile and catalog');
 link('Validate profile and catalog','Candidates available?');
 link('Candidates available?','Scout agent',0);link('Candidates available?','No candidates - skip model',1);
-const pathNames=['Scout agent','Validate scout and prepare reviewer','Reviewer agent','Validate reviewer and prepare planner','Planner agent','Validate and deliver shortlist'];for(let i=0;i<pathNames.length-1;i++)link(pathNames[i],pathNames[i+1]);
+const pathNames=['Scout agent','Validate scout and prepare reviewer','Has scout picks?','Reviewer agent','Validate reviewer and prepare planner','Has review picks?','Planner agent','Validate and deliver shortlist'];for(let i=0;i<pathNames.length-1;i++)link(pathNames[i],pathNames[i+1]);
+for(const gate of ['Has scout picks?','Has review picks?'])link(gate,'Return empty shortlist',1);
 const graph={name:'SeedScout v3 - local three-agent funding research',nodes,connections,active:false,settings:{executionOrder:'v1',saveManualExecutions:true}};
 await writeFile(path.join(root,'web','SeedScout-n8n-workflow.json'),JSON.stringify(graph,null,2)+'\n');
 console.log(nodes.length+' nodes, '+Object.keys(connections).length+' connected stages');

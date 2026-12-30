@@ -68,6 +68,9 @@ function respond(q,s,now=new Date()){
  if(!names.length&&/(?:study|student|enrolled|studying|attend|grad|founder|i.m|i am|we are) (?:at |from )?(?!duke\b)(?:[a-z]+ university|stanford|harvard|yale|princeton|mit\b)|(?:an? |from )(?!duke |us |other |outside )[a-z]+ university/.test(t)&&!/(?:duke university|outside the us|other us university)/.test(t))return {text:'I need the university location to apply campus rules. Which best describes your school?',options:['Duke University','Other US university','University outside the US']};
  if(/i have (?:[0-9]+|one|two|three|four|five) co-?founders?/.test(t))return {text:'How many students are on the team, including you?',options:['2 students','3 students','4 students','5+ students']};
  if(!names.length&&!amountFilter(t)&&/^(?:what (?:about|is)|tell me about|can you tell me about|do you have|find) /.test(t)&&!/(?:my|we|student|date|eligib|criteria|fund|first|second|third|that|this|it|these|those|them|more|team|program|fellows|duke|grant|money|competit|solo|deadline|stage|cost|award|plan|prototype|the next|requirements)/.test(t))return {text:'I couldn’t identify that program in the 15-entry catalog. Try its published name, or check the provider directly.'};
+ if(!names.length&&/\b(?:non[- ]?dilutive|equity[- ]free|without (?:giving up )?equity|no equity)\b/.test(t)){
+  return {text:'I can verify funding terms for individual programs. The catalog does not label every equity agreement, so I can’t reliably filter the full list by equity. Duke Launch and the Startup Showcase describe non-dilutive funding.',options:['Compare Launch and Showcase','What are the Hult Prize terms?','Show all opportunities'],noWeb:true};
+ }
  const patch=extract(t),changed=Object.keys(patch).length>0;
  let intent=classify(t);
  if(!names.length&&/\b(?:y combinator|yc|techstars|sequoia|a16z)\b/.test(t))return {text:'I don’t have a verified entry for that provider. I can only search the 15 programs in this snapshot.'};
@@ -117,7 +120,7 @@ function respond(q,s,now=new Date()){
  const plan=intent==='plan';
  const cards=selected.map(({p,fit,rank,why})=>{
   const timing=p.inferredYear?'Year unconfirmed · verify cycle':p.deadline?(rank===5?'Closed ':'Due ')+p.deadline+(p.time?' · '+p.time:''):p.timing;
-  return {id:p.id,title:p.name,meta:fit+' · '+p.award+' '+p.unit,text:timing+'\n'+why+(rank>=4?'':plan?'\nNext step — '+p.next:intent==='fit'||ids.length===1?'\nCheck — '+p.checks[0]:''),
+  return {id:p.id,title:p.name,meta:fit+' · '+p.award+' '+p.unit,text:timing+(p.id==='hult'?'\nSeed investment in exchange for equity. Verify the current terms with Hult.':p.id==='medici'?'\nGrants require a team based in North America. Confirm team location with the fund.':'')+'\n'+why+(rank>=4?'':plan?'\nNext step — '+p.next:intent==='fit'||ids.length===1?'\nCheck — '+p.checks[0]:''),
     url:p.url,link:'Provider rules',canSave:rank<4,action:p.next};
  });
  let text=intent==='compare'?'Compare the award recipients and restrictions before choosing.':plan?'Start by checking the current cycle, then work through these steps.':intent==='date'?'Check the provider’s cutoff and time zone before applying.':ids.length?'Here’s how the program information applies to your chat profile.':'Here are the closest matches to review. Fit is provisional.';

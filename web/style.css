@@ -192,3 +192,5 @@ main.wrap{padding-bottom:50px}
   .bar #help{font-size:0;gap:0;width:32px;height:36px}
   .bar .q-launch #help svg{display:block}
 }
+
+.plancard .plan-due{display:inline-flex;align-self:flex-start;margin:12px 0 0;padding:5px 10px;border-radius:7px;background:#eaf4ed;color:#175e44;font-weight:650;font-size:14px}

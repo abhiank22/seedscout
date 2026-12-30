@@ -1,5 +1,11 @@
 # Changelog
 
+## v16.0.0 · December 29, 2026
+
+Added deadline countdowns, next checks and a fuller CSV export. Added funding-term warnings and updated the n8n graph to stop on empty selections. See the real compact-model trials, including failures, in web/workflow-trial.json. The hosted shortlist remains rule-based.
+
+Private deployment 16 at `b535859854f1e614875d9301cbcbbf5579cbba71`.
+
 ## v15.0.0 · December 28, 2026
 
 Updated Duke key handling for pasted bearer values, quotes and token punctuation. The app rejects masked values and dashboard records before contacting Duke. The billing confirmation remains mandatory.

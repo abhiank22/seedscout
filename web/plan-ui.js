@@ -12,9 +12,9 @@ function renderPlan(){
   const p=r.p;
   return `<article class="card plancard"><div class="row"><div class="title"><p>${p.org}</p><h3><button data-detail="${p.id}">${p.name}</button></h3></div>${saveButton(p)}</div>
     <div class="tags">${badge(r)}<span class="tag kind">${p.type}</span></div>${stats(r)}
-    <div class="plandetail"><div><label class="formfield">Application status<select data-stage="${p.id}">${planStages.map(s=>'<option'+(s===r.stage?' selected':'')+'>'+s+'</option>').join('')}</select></label></div>
+    <p class="plan-due">${r.inactive?r.stage:r.due}</p><div class="plandetail"><div><label class="formfield">Application status<select data-stage="${p.id}">${planStages.map(s=>'<option'+(s===r.stage?' selected':'')+'>'+s+'</option>').join('')}</select></label></div>
     <div><p class="planlabel">Requirements reviewed · ${r.done}/${r.total}</p><progress value="${r.done}" max="${r.total}" aria-label="Requirements reviewed"></progress><button class="link" data-detail="${p.id}">Open checklist</button><label class="plancheck"><input type="checkbox" data-source-check="${p.id}" ${r.checked?'checked':''}> I reviewed the official source${r.checked?' on '+date(r.checked):''}</label></div></div>
-    <div class="plannext"><strong>${r.rank>=4?'Resolve fit before proceeding':r.needsReview?'Next step':'Checklist complete'}</strong><p>${r.rank>=4?r.why:p.next}</p><div class="actions"><a class="primary" href="${p.url}" target="_blank" rel="noopener noreferrer">Official program page</a><button class="secondary" data-detail="${p.id}">Review details</button></div></div>
+    <div class="plannext"><strong>${r.inactive?'Recorded status':r.rank>=4?'Resolve fit before proceeding':r.needsReview?'First open check':'Final verification'}</strong><p>${r.inactive?r.stage:r.priority}</p><div class="actions"><a class="primary" href="${p.url}" target="_blank" rel="noopener noreferrer">Official program page</a><button class="secondary" data-detail="${p.id}">Review details</button></div></div>
     </article>`;
  }).join(''):'<article class="wfempty"><h2>No saved programs yet</h2><p>Save a program from Discover or build a shortlist to start your plan.</p><div class="actions"><button class="primary" data-tab="Discover">Find opportunities</button><button class="secondary" data-tab="Workflow">Build a shortlist</button></div></article>';
 }

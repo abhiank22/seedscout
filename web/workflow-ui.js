@@ -8,11 +8,11 @@ function updateWorkflowProfile(){
  if(next!==wfProfileKey){wfProfileKey=next;wfSerial++;wfAbort?.abort();wfResult=null;$('#workflowResults').innerHTML='<article class="wfempty"><h2>Your matches</h2><p>Choose a funding preference and select Find matches to compare programs.</p></article>';$('#workflowRunStatus').textContent='';$('#workflowRehearse').disabled=false;$('#workflowActual').disabled=false;resetFlow()}
 }
 $('#workflowEdit').onclick=edit;
-if(wfLocal){$('#workflowMode').hidden=false;$('#workflowFlow').hidden=false;$('#workflowActual').hidden=false;$('#workflowMode').textContent='Local mode can send the four profile fields and funding preference to your local n8n/Ollama workflow. Find matches uses profile rules.'}
+if(wfLocal){$('#workflowMode').hidden=false;$('#workflowFlow').hidden=false;$('#workflowActual').hidden=false;$('#workflowMode').textContent='Local mode can send the four profile fields and funding preference to your local n8n workflow. Find matches uses profile rules.'}
 function resetFlow(){$('#workflowFlow').innerHTML=['Scout|Rank compatible catalog entries.','Reviewer|Review or defer each selected opportunity.','Planner|Prioritize approved verification steps.'].map(s=>{const [a,b]=s.split('|');return '<article><strong>'+a+'</strong><p>'+b+'</p></article>'}).join('')}
 function showWorkflow(result){
  wfResult=result;
- const mode=result.mode==='rules-rehearsal'?'Based on your profile':result.mode==='n8n-no-model'?'Local n8n workflow · no candidates, model skipped':'Local n8n · three model responses validated';
+ const mode=result.mode==='rules-rehearsal'?'Based on your profile':result.mode==='n8n-no-model'?'Local n8n workflow · no candidates, model skipped':!result.trace[0].selected.length?'Local n8n · scout returned no picks, review and planning skipped':!result.trace[1].selected.length?'Local n8n · reviewer deferred all picks, planning skipped':'Local n8n · three model responses validated';
  const names=ids=>ids.map(id=>programs.find(p=>p.id===id)?.name||id).map(wfEsc).join(', ')||'None';
  $('#workflowFlow').innerHTML=result.trace.map(x=>'<article><strong>'+wfEsc(x.stage[0].toUpperCase()+x.stage.slice(1))+'</strong><p>'+wfEsc(x.decision)+'</p><small>'+names(x.selected)+(x.deferred?.length?'<br>Deferred: '+names(x.deferred):'')+(Number.isFinite(x.providerDurationMs)?'<br>Model reported '+x.providerDurationMs+' ms':'')+'</small></article>').join('');
  const records=result.shortlist.map(x=>{const p=programs.find(p=>p.id===x.id),fit=assess(p,profile);
