@@ -49,3 +49,7 @@ test('a full deferral skips planning and retained entries continue to the planne
  }
  assert.equal(graph.connections['Has review picks?'].main[1][0].node,'Return empty shortlist');
 });
+test('E-Team alias needs word boundaries and supports a real program name',()=>{
+ for(const name of ['E-Team','E Team','E‑Team','VentureWell'])assert.deepEqual(chat.respond('What is '+name+'?',chat.init(defaults)).cards.map(x=>x.id),['pioneer']);
+ for(const phrase of ['a graduate team','the team','one team'])assert.deepEqual(chat.respond('Can '+phrase+' apply for e-Fest?',chat.init(defaults)).cards.map(x=>x.id),['efest']);
+});

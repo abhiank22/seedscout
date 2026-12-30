@@ -25,11 +25,13 @@ By default, chat uses browser-side retrieval. The server checks approved pages b
 
 ## Evidence
 
+Match E-Team on word boundaries so a graduate team question about e-Fest no longer returns Pioneer. The new 16-case review moved from 15 to 16 passes on replay. See the [routing evaluation](web/validation-2026-12-29.json) for both runs. These are developer examples.
+
 Added deadline countdowns, next checks and a fuller CSV export. Added funding-term warnings and updated the n8n graph to stop on empty selections. See the real compact-model trials, including failures, in web/workflow-trial.json. The hosted shortlist remains rule-based.
 
 [December 28 validation report](docs/validation/README.md) covers new prompts, local Qwen3 trials, errors and limitations.
 
-90 automated tests passed. The current chat implementation passed 12 of 12 targeted regression cases, compared with 7 of 12 in [deployment 11](web/baseline11.json). These are known development cases. They measure which results appeared and how follow-ups were handled. They do not establish live model quality.
+91 automated tests passed. The current chat implementation passed 12 of 12 targeted regression cases, compared with 7 of 12 in [deployment 11](web/baseline11.json). These are known development cases. They measure which results appeared and how follow-ups were handled. They do not establish live model quality.
 
 ## Run locally
 
@@ -46,4 +48,4 @@ The offline checks and build require no packages or credentials. The local previ
 
 ## Release history
 
-This repository tracks the source for private deployment 16. The hosted app and GitHub have separate histories. The hosting identifier in this copy is a local placeholder. See [development notes](docs/development.md) and [release process](docs/releases.md).
+This repository tracks the source for private deployment 17. The hosted app and GitHub have separate histories. The hosting identifier in this copy is a local placeholder. See [development notes](docs/development.md) and [release process](docs/releases.md).

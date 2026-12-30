@@ -1,5 +1,11 @@
 # SeedScout — Product Requirements Document
 
+## Routing review · December 29, 2026
+
+A loose match for E-Team treated “graduate team” as a reference to Pioneer. Matching complete words fixed the extra result without removing legitimate E-Team searches.
+
+The first pass scored 15/16. Replaying the same cases after development scored 16/16. Thirteen questions require exact program IDs and a required phrase. One requires no matching award. Two require a refusal with no web lookup. The [case record](validation-2026-12-29.json) includes misses. These developer-authored cases test local routing and exclude model generation, usage and user impact.
+
 ## Decision record · December 29, 2026
 
 Keep the hosted shortlist deterministic. A founder needs to see the reason for a match, the recipient, the first unchecked requirement and a deadline in the provider’s calendar. The Plan view and CSV now carry remaining checks and timing. Undated cycles have no countdown. A last-day label is a calendar reminder and cannot confirm that a provider is accepting submissions.

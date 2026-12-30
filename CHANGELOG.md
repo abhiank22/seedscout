@@ -1,5 +1,9 @@
 # Changelog
 
+## v17.0.0 · December 29, 2026
+
+Match E-Team on word boundaries so a graduate team question about e-Fest no longer returns Pioneer. The new 16-case review moved from 15 to 16 passes on replay. Refreshed the local kit, PRD and evidence page. Private source commit `aeb8914bfa4ab37805d621a0a0f3dbd6d0045579`.
+
 ## v16.0.0 · December 29, 2026
 
 Added deadline countdowns, next checks and a fuller CSV export. Added funding-term warnings and updated the n8n graph to stop on empty selections. See the real compact-model trials, including failures, in web/workflow-trial.json. The hosted shortlist remains rule-based.

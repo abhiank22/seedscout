@@ -10,7 +10,7 @@ const classify=fit({
  fit:'am i eligible|explain the requirements|can a solo founder qualify|who qualifies|why not eligible|why was I excluded|what criteria am I missing|what about eligibility',
  find:'help me find funding|what are my options|startup money|suggest a grant|student competitions|fund my startup|show me opportunities|list programs|any recommendations|seed funding|venture support|grants for a prototype'
 });
-const aliases={showcase:/showcase|john shen/,colab:/co[ -]?lab/,awesome:/awesome/,emergent:/emergent/,launch:/\blaunch\b/,activation:/activation fund|bernstein/,medici:/medici/,pioneer:/pioneer|e.team|venturewell/,rice:/\brice\b/,hult:/hult/,follow:/follow[ -]?on funding/,interplay:/interplay/,mitcep:/\bmit\b|climate .{0,10}energy|\bcep\b/,efest:/e[ -]?fest/,melissa:/melissa|doug entrepreneurs/};
+const aliases={showcase:/showcase|john shen/,colab:/co[ -]?lab/,awesome:/awesome/,emergent:/emergent/,launch:/\blaunch\b/,activation:/activation fund|bernstein/,medici:/medici/,pioneer:/\b(?:pioneer|e[ ‐‑–-]?team|venturewell)\b/,rice:/\brice\b/,hult:/hult/,follow:/follow[ -]?on funding/,interplay:/interplay/,mitcep:/\bmit\b|climate .{0,10}energy|\bcep\b/,efest:/e[ -]?fest/,melissa:/melissa|doug entrepreneurs/};
 function extract(t){
  const p={};
  if(/outside (?:the )?(us\b|usa|united states)|non.us (?:college|university)|university abroad/.test(t))p.school=db.fields.school[2];
