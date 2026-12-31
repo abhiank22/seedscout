@@ -2,13 +2,17 @@
 
 Find student funding that fits a team’s school, stage and size. Check who receives the award, confirm deadlines with the provider and save a shortlist.
 
-[Private demo](https://seedscout-campus-ank22.lushoats4.chatgpt.site) · [Product requirements](web/SeedScout-PRD.md) · [Test results](web/replay.json) · [Changelog](CHANGELOG.md)
+[Live demo](https://abhilashankola.com/seedscout/) · [Project documentation](https://abhilashankola.com/projects/seedscout/) · [Product requirements](web/SeedScout-PRD.md) · [Test results](web/replay.json) · [Changelog](CHANGELOG.md)
 
-## Try a decision
+## Try SeedScout
+
+[Open the Pioneer grant](https://abhilashankola.com/seedscout/#pioneer) and check who receives the award. Compare the team requirements with the founder profile, then try the following in Ask Scout.
 
 Ask **Find grants of at least $5,000 for a solo Duke graduate founder**. A prize pool or an advertised ceiling cannot satisfy the minimum. Review the prerequisites on the result, then try adding a second student.
 
 ## How it works
+
+JavaScript checks [eligibility](web/match.js) and handles [chat questions](web/scout-chat.js) in the browser. Node.js runs the tests and build. The [n8n workflow](web/SeedScout-n8n-workflow.json) is a separate experiment. The public demo uses rules to decide which programs fit.
 
 ```mermaid
 flowchart TD
@@ -16,12 +20,12 @@ flowchart TD
     C[15 program records] --> B
     B --> D[Ranked matches with conditions]
     D --> E[Saved plan in browser]
-    D --> F[Optional Duke draft with evidence checks]
+    D --> F[Private deployment only: Duke draft with evidence checks]
     G[Approved provider pages] --> H[Separate live excerpts]
     D --> H
 ```
 
-By default, chat uses browser-side retrieval. The server checks approved pages by source ID. A separate, optional Duke session sends the selected question and matching records for a draft. A source ID and exact excerpt establish traceability. A reviewer still needs to evaluate the claim.
+By default, chat uses browser-side retrieval. The server checks approved pages by source ID. In the private deployment, an optional Duke session sends the selected question and matching records for a draft. A source ID and exact excerpt establish traceability. A reviewer still needs to evaluate the claim.
 
 ## Evidence
 
@@ -48,4 +52,4 @@ The offline checks and build require no packages or credentials. The local previ
 
 ## Release history
 
-This repository tracks the source for private deployment 17. The hosted app and GitHub have separate histories. The hosting identifier in this copy is a local placeholder. See [development notes](docs/development.md) and [release process](docs/releases.md).
+The public demo linked above is a separate edition. This repository tracks the source for private deployment 17. The hosted app and GitHub have separate histories. The hosting identifier in this copy is a local placeholder. See [development notes](docs/development.md) and [release process](docs/releases.md).
