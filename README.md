@@ -27,6 +27,12 @@ flowchart TD
 
 By default, chat uses browser-side retrieval. The server checks approved pages by source ID. In the private deployment, an optional Duke session sends the selected question and matching records for a draft. A source ID and exact excerpt establish traceability. A reviewer still needs to evaluate the claim.
 
+## Local search experiment
+
+[Run the Python API and benchmark](lab/README.md) · [Inspect results](lab/results.json) · [Import the n8n workflow](lab/benchmark.n8n.json)
+
+I compared the JavaScript search with two scikit-learn TF-IDF methods using FastAPI and SQLite with sqlite-vec. The JavaScript search ranked Rice above Hult for a question naming the Hult prize. Both vector methods corrected that one case. More testing on ambiguous names and deadlines is needed before switching. A local Qwen3 trial changed all ten selections when the candidate order was reversed, so the model stays out of the default search path. These results cover a small development set. The experiment runs separately from the live demo.
+
 ## Evidence
 
 Match E-Team on word boundaries so a graduate team question about e-Fest no longer returns Pioneer. The new 16-case review moved from 15 to 16 passes on replay. See the [routing evaluation](web/validation-2026-12-29.json) for both runs. These are developer examples.
