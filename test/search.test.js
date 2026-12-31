@@ -29,3 +29,12 @@ test('repeated terms do not outweigh an exact title',()=>{
  assert.equal(rankPrograms(rows,'hult hult hult')[0].p.id,'hult');
  assert.equal(rankPrograms(rows,'Medici Project')[0].p.id,'medici');
 });
+test('explicit Hult searches rank the program first without overriding fit',()=>{
+ const query = 'Can our global student venture enter Hult?';
+ const result = rankPrograms(rows, query)[0];
+ assert.equal(result.p.id, 'hult');
+ assert.equal(result.fit, 'Missing criteria');
+ assert.ok(!rankPrograms(rows, query, true).some(row => row.p.id === 'hult'));
+ assert.equal(rankPrograms(rows, 'Can a student-led team pitch a prototype for investment at Rice?')[0].p.id, 'rice');
+ assert.deepEqual(rankPrograms(rows, 'ashulthood'), []);
+});
