@@ -1,0 +1,107 @@
+{
+  "name": "SeedScout local retrieval benchmark",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": false
+  },
+  "nodes": [
+    {
+      "id": "add49501-24e7-4329-8380-e358a1857302",
+      "name": "Run checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "fc47a644-6bdc-46cf-ac22-7ccd491e6047",
+      "name": "Compare retrieval methods",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        260,
+        0
+      ],
+      "parameters": {
+        "url": "http://127.0.0.1:8112/benchmark",
+        "options": {
+          "timeout": 30000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "ee4a6c4a-10af-43bd-8d95-f3ffc9ec4f04",
+      "name": "Summarize results",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        520,
+        0
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "795fce24-d9b7-442c-ae3f-246530ee4529",
+              "name": "project",
+              "value": "={{ $json.project }}",
+              "type": "string"
+            },
+            {
+              "id": "49a7f8d2-be7a-44d1-bc8e-7da08d8d2b02",
+              "name": "cases",
+              "value": "={{ $json.cases }}",
+              "type": "number"
+            },
+            {
+              "id": "141940b4-d31f-4f19-b0a9-3adb3881e781",
+              "name": "summary",
+              "value": "={{ Object.entries($json.scores).map(([name,s]) => name + \": \" + s.top1_correct + \"/\" + s.answerable + \" first hits, \" + s.withheld + \"/\" + s.negative_cases + \" withheld\").join(\" | \") }}",
+              "type": "string"
+            },
+            {
+              "id": "f9733651-fe95-460c-a952-d1199c2a2b7e",
+              "name": "details",
+              "value": "={{ $json.scores }}",
+              "type": "object"
+            }
+          ]
+        },
+        "options": {}
+      }
+    }
+  ],
+  "connections": {
+    "Run checks": {
+      "main": [
+        [
+          {
+            "node": "Compare retrieval methods",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Compare retrieval methods": {
+      "main": [
+        [
+          {
+            "node": "Summarize results",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "project": "SeedScout",
+  "source_count": 15,
+  "cases": 13,
+  "suite": "development-v1",
+  "scores": {
+    "javascript": {
+      "top1_correct": 9,
+      "answerable": 10,
+      "withheld": 3,
+      "negative_cases": 3,
+      "misses": [
+        {
+          "query": "Find the global Hult student prize",
+          "expected": "hult",
+          "predicted": "rice"
+        }
+      ]
+    },
+    "word": {
+      "top1_correct": 10,
+      "answerable": 10,
+      "withheld": 3,
+      "negative_cases": 3,
+      "misses": []
+    },
+    "character": {
+      "top1_correct": 10,
+      "answerable": 10,
+      "withheld": 3,
+      "negative_cases": 3,
+      "misses": []
+    },
+    "word_then_qwen3": {
+      "top1_correct": 10,
+      "answerable": 10,
+      "withheld": 3,
+      "negative_cases": 3,
+      "misses": []
+    },
+    "qwen3_reversed_order": {
+      "top1_correct": 0,
+      "answerable": 10,
+      "withheld": 3,
+      "negative_cases": 3,
+      "misses": [
+        {
+          "query": "Who receives the VentureWell Pioneer award?",
+          "expected": "pioneer",
+          "predicted": "mitcep"
+        },
+        {
+          "query": "Where can I pitch in the Duke startup showcase?",
+          "expected": "showcase",
+          "predicted": "melissa"
+        },
+        {
+          "query": "What does the Awesome Foundation fund?",
+          "expected": "awesome",
+          "predicted": "activation"
+        },
+        {
+          "query": "Show me the MIT climate energy competition",
+          "expected": "mitcep",
+          "predicted": "efest"
+        },
+        {
+          "query": "Which contest is run by Rice University?",
+          "expected": "rice",
+          "predicted": "efest"
+        },
+        {
+          "query": "Duke Innovation Co-Lab grants for a prototype",
+          "expected": "colab",
+          "predicted": "showcase"
+        },
+        {
+          "query": "What does the 1517 Fund offer?",
+          "expected": "medici",
+          "predicted": "colab"
+        },
+        {
+          "query": "Find the global Hult student prize",
+          "expected": "hult",
+          "predicted": "rice"
+        },
+        {
+          "query": "Which award requires a nomination for venture activation?",
+          "expected": "activation",
+          "predicted": "mitcep"
+        },
+        {
+          "query": "Entrepreneurship competition for undergraduates at e-Fest",
+          "expected": "efest",
+          "predicted": "rice"
+        }
+      ]
+    }
+  },
+  "model": {
+    "sha256": "ac2d97712095a558e31573f62f466a3f9d93990898b0ec79d7c974c1780d524a",
+    "calls": 20,
+    "order_disagreements": 10,
+    "multi_choice_queries": 10,
+    "invalid": 0,
+    "median_prompt_ms": 1047.0
+  }
+}
