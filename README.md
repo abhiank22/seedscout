@@ -4,6 +4,8 @@ Find student funding that fits a team’s school, stage and size. Check who rece
 
 [Live demo](https://abhilashankola.com/seedscout/) · [Project documentation](https://abhilashankola.com/projects/seedscout/) · [Product requirements](web/SeedScout-PRD.md) · [Test results](web/replay.json) · [Changelog](CHANGELOG.md)
 
+**JavaScript** runs the app. [**Python**](evaluation/audit.py) checks funding matches and eligibility warnings. [**R**](evaluation/report.R) compares results by question type. [View the offline evaluation](evaluation/REPORT.md).
+
 ## Try SeedScout
 
 [Open the Pioneer grant](https://abhilashankola.com/seedscout/#pioneer) and check who receives the award. Compare the team requirements with the founder profile, then try the following in Ask Scout.
